@@ -11,7 +11,7 @@
 <meta property="og:title" content="Nathan Nunes | Software Engineer">
 <meta property="og:description" content="See a red race car enter and travel as you scroll through Nightshift Garage, then explore Nathan Nunes’s reliability demos and engineering case studies.">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RRVJN4CHYgiPL2ytAY6DP2troKwTWUEDQPDHMeOq6Fc='; script-src 'sha256-gRS/Wx4YTJJUVVGEOCbzVOXj+aweB3TLIIDgi5VXNJM=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hdT51/iL4srAigbTjgQwTFTmA3yfByJJh2uJ+Lij+OE='; script-src 'sha256-4HtAXa9GGhPIbCgo+gGfzlilyizphSWwVrC+7v2eiBM=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Nathan Nunes | Software Engineer</title>
 <!-- Display font: Bodoni Moda, SIL OFL 1.1. See FONT-LICENSE.txt in the repository. -->
 <style>
@@ -294,6 +294,15 @@ html{scroll-padding-top:78px}
 @media(prefers-reduced-motion:reduce){.flight-scene{display:none!important}.flight-active #race-car{opacity:1}}
  .model-credit{margin-top:5px;color:#e8cad9;font-size:.59rem;text-transform:uppercase}
 .model-credit[hidden]{display:none}.model-credit a{text-underline-offset:3px;color:#fed7b7}
+/* The grid is a distinct establishing shot; Edward stays on the ground. */
+.edward-pitcrew{position:absolute;width:clamp(108px,13vw,196px);height:auto;right:3%;bottom:8%;overflow:visible;pointer-events:none;filter:drop-shadow(0 0 11px #f5579144)}
+.edward-pitcrew g{paint-order:stroke fill}
+.hero[data-world=tokyo] .toman-mural,.hero[data-world=fma] .edward-mural{opacity:.25}
+.edward-pitcrew::selection{background:transparent}
+.flight-active .edward-pitcrew{animation:edward-reveal .7s ease-out both}
+@keyframes edward-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media(max-width:840px){.edward-pitcrew{width:clamp(94px,25vw,166px);right:4%;bottom:3%}}
+@media(max-width:365px){.edward-pitcrew{width:86px;right:2%}}
 </style>
 </head>
 <body id="top">
@@ -344,7 +353,7 @@ html{scroll-padding-top:78px}
 <path d="M0 0h162l-27 105-27 50L0 181Z" fill="#110e16" opacity=".87"/>
 <path d="M5 0h149l-29 117L0 166" fill="none" stroke="#d8ae71" stroke-width="2" opacity=".65"/>
 <g fill="#efc483" font-family="monospace" font-weight="800"><text x="22" y="37" font-size="13" letter-spacing="3">TOMAN</text><text x="22" y="67" font-size="21">2005</text><text x="22" y="90" font-size="11">12-YEAR LEAP</text></g>
-<g transform="translate(489 86)" stroke="#d6b477" stroke-width="1.5">
+<g class="toman-mural" transform="translate(489 86)" stroke="#d6b477" stroke-width="1.5">
 <path d="m26 70-19 14-11 59 24 0 5-29-2 43 72 0-4-51 10 35 21-10-17-53-23-13z" fill="#15121a"/>
 <path d="m38 59 4-32 13 4 12-8 14 6 6 21-8 15-20 8-13-6z" fill="#cb9a78"/>
 <path d="m36 51 3-24 12-9 18 1 13 7 7 15-18-6-5 12-4-12-13 15-6-6z" fill="#d9bb78"/>
@@ -358,7 +367,7 @@ html{scroll-padding-top:78px}
 <rect width="640" height="380" fill="url(#seal-lit)"/>
 <g transform="translate(320 188)" fill="none" stroke="#ffa47c"><circle r="164" opacity=".38"/><circle r="153" stroke-dasharray="2 7" stroke-width="5" opacity=".5"/><circle r="140" opacity=".55"/><circle r="112" opacity=".48"/><path d="M0-140 122 70h-244ZM0 140 122-70h-244ZM0-123 123 0 0 123-123 0Z" opacity=".75"/><path d="M-195 0h390M0-172v344" opacity=".5"/><circle r="42" opacity=".7"/><path d="M-180-5v10m360-10v10M-5-174h10M-5 174h10" stroke-width="3"/></g>
 <!-- Original stylized portraits: Edward's coat and steel arm; Alphonse's helmet and plate armor. -->
-<g class="fma-portrait" transform="translate(24 110) scale(.8)">
+<g class="fma-portrait edward-mural" transform="translate(24 110) scale(.8)">
 <path d="M43 83 61 62 100 64 123 98 143 148 122 180 106 157 122 247 94 237 74 199 53 245 22 249 40 147 19 166 10 148Z" fill="#8b2438" stroke="#ff6274" stroke-width="2"/>
 <path d="m50 50 5-29 11 7 10-17 11 11 15-3 6 21-10 17-24 8z" fill="#eccb8b"/><path d="m60 44 11 18 17 6 15-10 1-16-15 6-8-11-8 10z" fill="#ab7763"/>
 <path d="m99 80 21 13 16 34 12 11-6 13-14 4-15-24-9-15" fill="#91a1b2" stroke="#cad5de" stroke-width="2"/><path d="m108 99 13-6m-7 20 14-7m-6 20 13-6m-5 22 13-7" fill="none" stroke="#374052" stroke-width="3"/>
@@ -381,6 +390,57 @@ html{scroll-padding-top:78px}
 <div class="hero-right">
 <div class="bay-view" id="bay-view">
 <canvas id="race-car" class="lift-in" width="640" height="380" aria-hidden="true"></canvas>
+<svg id="edward-pitcrew" class="edward-pitcrew" role="img" aria-label="Edward Elric in his red coat, with blond braid and steel automail, standing beside the car" viewBox="0 0 190 350">
+  <defs>
+    <linearGradient id="ed-coat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff676d"/><stop offset=".55" stop-color="#c92441"/><stop offset="1" stop-color="#62142e"/></linearGradient>
+    <linearGradient id="ed-gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff1ae"/><stop offset=".56" stop-color="#e8ab54"/><stop offset="1" stop-color="#ac612f"/></linearGradient>
+    <linearGradient id="ed-steel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d4edff"/><stop offset=".36" stop-color="#7691ae"/><stop offset=".72" stop-color="#414f69"/><stop offset="1" stop-color="#a9bed5"/></linearGradient>
+    <radialGradient id="ed-ground"><stop stop-color="#100812" stop-opacity=".92"/><stop offset="1" stop-color="#100812" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="98" cy="322" rx="75" ry="15" fill="url(#ed-ground)"/>
+  <g stroke="#2c1424" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Cloak hem behind the legs; stance and weight stay planted on the grid. -->
+    <path fill="#68172d" d="M58 129Q80 131 134 111L154 183 163 238Q141 260 107 245L92 227 70 247 37 240 48 201Z"/>
+    <path fill="#2a2735" d="m65 180 65-2 2 49-10 49 4 26-26 4-8-32-1-42-4 37-13 29-24-8 10-29z"/>
+    <path fill="#40384a" stroke="none" d="m72 198 16 8-11 58-15 24-8-3 15-30zm32 21 22-16-7 58-5 29-10-9 4-39z"/>
+    <path fill="#1a1824" d="m51 287 26 8-2 17-14 7-31 2-8-6 4-8 16-5zm50 10 24-4 4 12 21 6 4 8-9 5-37 1-10-5z"/>
+    <path fill="#9d3147" stroke="none" d="m23 313 20 3 30-5 3 4-15 6-30 1zm77 6 17 1 34-5 3 5-10 4-36 1z"/>
+    <!-- Red overcoat panels and high collar framing black, silver-fastened tunic. -->
+    <path fill="#23202d" d="m75 104 44-4 14 41-2 39-11 24-50-7-12-29 7-42z"/>
+    <path fill="#423444" stroke="none" d="m77 115 11 8 24-6 8 8-8 44-3 27-11 3-29-10 8-25z"/>
+    <path fill="url(#ed-coat)" d="m66 98-22 13-11 33 11 27 11 20-15 45 24 8 14-27 7-46-4-35-12-21 10-4zm57-2 21 13 12 17 4 31-14 22-1 35 15 24-24 9-15-28-6-37 9-31-12-18z"/>
+    <path fill="#ed4a5b" stroke="none" d="m52 113 12-6 7 10-13 23 3 27-15 61-5 7 14 6 14-59-2-30z"/>
+    <path fill="#f97979" stroke="none" d="m123 102 14 7 13 24-7 2-11-16-10 7z"/>
+    <path fill="#9a213a" d="m64 109 15-16 10 16-10 18 7 21-17-15zm57-13 9 10-12 26 2 10-10-4 3-21z"/>
+    <!-- Steel automail on Edward’s right arm (viewer’s left). -->
+    <path fill="#b72b48" d="m45 113-17 10-9 22-5 17 9 18 14-4 6-24 13-17z"/>
+    <path fill="url(#ed-steel)" d="m17 157 21 6-7 20 3 17-9 15-13-4-7-15 3-16z"/>
+    <path fill="#273a58" d="m13 164 18 5-8 13-12-1z"/>
+    <path fill="#c9e6f7" stroke="none" d="m11 185 11-1 6-5-2 15 4 6-9 12-10-4-4-11z"/>
+    <path d="m12 190 15 1m-16 7 16-1m-11 6 9-2" fill="none" stroke="#496481" stroke-width="1.4"/>
+    <path fill="#7e263e" d="m148 115 16 17 5 22-5 14-24 15-9-13 16-18-7-17z"/>
+    <path fill="#e9d9d5" d="m137 163 9 11-7 10-9 1-8-7 3-9z"/>
+    <path fill="#b6a1a8" stroke="none" d="m125 177 11-5 7 3-6 7-8 2z"/>
+    <path d="M85 144h27m-29 24h28m-31 26 39 2" fill="none" stroke="#ac9296" stroke-width="2"/>
+    <path d="M98 139v6m0 18v6m1 22v6" fill="none" stroke="#efe4d7" stroke-width="3"/>
+    <!-- Braid, glove, face and sharply split gold fringe. -->
+    <path fill="url(#ed-gold)" d="m114 49 16 1 13 13-1 16 11 9-2 15 12 12-6 14 9 10-10 13-8-13 2-11-12-13 4-14-11-8 3-14-12-6z"/>
+    <path d="m137 69-11 7m20 14-11 6m18 14-11 9m19 15-11 5" fill="none" stroke="#986237" stroke-width="1.8"/>
+    <path d="m149 137 13-4" stroke="#ef5065" stroke-width="3"/>
+    <path fill="#bd806f" d="m81 82 34-1-2 22-13 12-16-6z"/>
+    <path fill="#e6ad91" d="m67 51 12-16 29-5 22 21-3 22-9 19-19 9-18-5-13-17z"/>
+    <path fill="#ffc9a7" stroke="none" d="m76 55 21-16 21 7 7 11-6 26-16 11-17-3-8-13z"/>
+    <path fill="#ba7f78" stroke="none" d="m70 60 7 13 6 17-7-2-9-10zm43 24 7-5-5 11-11 7-10-6z"/>
+    <path fill="url(#ed-gold)" d="M62 58l6-21-12 4 16-17 16-6-6-8 20 9 17 1 13 9 8 17-1 22-12 4-5-28-10-7-11 20-14 7 7-23-14 18-11 7 5-15z"/>
+    <path fill="#fff2b0" stroke="none" d="m69 37 15-12 18 2-13 6-12 13zm33-10 14 1 13 8 4 15-10-11-11-5z"/>
+    <path d="m83 64 11 1 4 4m9-3 8-3 7 1" fill="none" stroke="#674433" stroke-width="2"/>
+    <path fill="#fff3dc" d="m83 70 8-3 8 5-8 3zm23 2 8-6 7 2-5 5z"/>
+    <path fill="#c68943" stroke="none" d="m89 69 4 1-1 4-3 1zm23-1 4-1 1 4-4 2z"/>
+    <path d="m104 72-3 7 4 1m-11 8 6-1 6 1" fill="none" stroke="#965651" stroke-width="1.2"/>
+    <path d="m70 91 4 16 6 1m43-15-2 15-6 3" fill="none" stroke="#ff9c93" stroke-width="1.5"/>
+  </g>
+</svg>
+
 <p id="garage-fallback" class="model-fallback" hidden>Open-wheel race car preview unavailable.</p>
 <span class="bay-corner mono" aria-hidden="true">◇ 07</span>
 <span class="bay-caption mono" id="bay-caption">SCARLET / IN ORBIT</span>
@@ -398,7 +458,7 @@ html{scroll-padding-top:78px}
 <button type="button" id="car-spin" aria-pressed="false">Spin</button>
 <button type="button" id="car-right" aria-label="Rotate car right">→</button>
 </div></div>
-<p id="garage-readout" class="bay-readout" aria-live="polite">Tokyo Revengers after dark. Scroll to follow the car, or drag to turn it.</p>
+<p id="garage-readout" class="bay-readout" aria-live="polite">Edward Elric meets the car on the grid. Scroll to follow the race through the city.</p>
 <p class="model-credit mono" id="model-credit" hidden>2026 SF-26 · original 3D study · <a href="https://www.formula1.com/it-IT/latest/article/gallery-check-out-every-angle-of-ferraris-2026-f1-car.7HdOPtJJwN5VHJ8XAWVtuS">Launch reference ↗</a></p>
 <noscript><p class="bay-readout">Enable JavaScript to rotate the original race-car model and switch scenes.</p></noscript>
 </div>
@@ -507,7 +567,7 @@ if (typeof document.createElement === 'function') (() => {
     byId('model-credit').hidden=!isSF26;
     byId('bay-caption').textContent=isSF26?'SF-26 / 2026':worlds[garage.dataset.world][1];
     if(garage.dataset.world==='pit' && isSF26){
-      byId('garage-readout').textContent='SF-26 launch-spec illustration. Drag to turn it or scroll to follow the flight.';
+      byId('garage-readout').textContent='SF-26 launch-spec illustration. Edward Elric stands by at the grid; scroll to follow the car.';
     }
   }
 
@@ -598,7 +658,9 @@ if (typeof document.createElement === 'function') (() => {
     }
   }
   for(const side of [-1,1]){wheel(-1.58,1*side,.436,.226,side);wheel(1.48,1*side,.403,.155,side);}
-  let angle=-.84, spin=false, raf=0, last=0, drag=null, visible=true;
+  // +x is the front of the mesh; a quarter turn faces the camera.
+  const gridYaw=Math.PI/2;
+  let angle=gridYaw, spin=false, raf=0, last=0, drag=null, visible=true;
   const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
   function render(surface=canvas,viewAngle=angle) {
     const paint=surface===canvas ? ctx : surface.getContext('2d');
@@ -774,7 +836,8 @@ if (typeof document.createElement === 'function') (() => {
     const displayY=relativeY-introY-cross*layout.vh*(layout.desktop?.105:.065);
     const scale=s*(.68+.32*lift)*(1+cross*.105);
     const tilt=bank+cross*(i%2?-13:10)+(1-lift)*-28;
-    const carAngle=angle+yaw+(1-lift)*1.76;
+    const carAngle=angle+yaw+(1-lift)*.29;
+    cinematic.dataset.pose=(i===0 && t<.012 && launch===1 && Math.abs(angle-gridYaw)<.025)?'front':'travel';
     const heroPeeking=i===0 && home>.69;
     const clarity=layout.desktop?1:1-.27*cross;
     transport.style.transform='translate3d('+displayX.toFixed(2)+'px,'+displayY.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';

@@ -1,6 +1,6 @@
 # nathan | Engineering portfolio
 
-A standalone static portfolio. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. The browser does not need a package manager, analytics, fonts, or CDN.
+**Nightshift Garage** is a standalone static portfolio with three selectable scenes: a Formula 1 pit wall and an original Ferrari-red open-wheel model, Fullmetal Alchemist’s Equivalent Exchange, and Tokyo Revengers’ twelve-year leap. Rotate the car with a mouse, touch drag or accessible arrow buttons. Spin is opt-in. The references are fan tributes; the illustrations and car mesh are made for this site, not official assets. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. The browser does not need a package manager, analytics, fonts, or CDN.
 
 ## Preview
 
@@ -30,10 +30,10 @@ The public command checks that the node is named `nathan.tail7c3c5a.ts.net` befo
 
 From this checkout, use `git pull --ff-only` to deploy newly committed site changes. Content, CSS, art, and replay are in `public/index.html`. After editing CSS or JavaScript, run `python3 repin.py` to refresh the browser security hashes. The site is bind-mounted, so content changes don't require a container rebuild. Don't move the project directory while the container is bound to it.
 
-Design references: the [r/webdev portfolio thread](https://www.reddit.com/r/webdev/comments/1g46qod/favourite_dev_portfolios/), [Brittany Chiang](https://brittanychiang.com/) for scannable work and experience, and [Bruno Simon](https://bruno-simon.com/) for making the portfolio itself interactive. The design and replay here are independently implemented.
+Design references: [Alejandro Gomez](https://alejandro-gomez.vercel.app/) for immediate role/contact clarity, [Lewis Hadden](https://portfolio.lewishadden.com/) for a navigable world, [Francesco Michelini](https://www.francescomichelini.com/) for using an interactive 3D object as the focal point, and [Joonas Sandell](https://joonassandell.com/) for letting case studies breathe. Earlier references: the [r/webdev portfolio thread](https://www.reddit.com/r/webdev/comments/1g46qod/favourite_dev_portfolios/), [Brittany Chiang](https://brittanychiang.com/) for scannable work and experience, and [Bruno Simon](https://bruno-simon.com/) for making the portfolio itself interactive. The design and replay here are independently implemented.
 
 Tailscale sources: [Docker parameters](https://tailscale.com/docs/features/containers/docker/docker-params), [Serve](https://tailscale.com/docs/reference/tailscale-cli/serve), and [Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel).
 
 ## Verification
 
-Run `node test_replay.mjs` to validate all four steps, ledger counts, playback and reset, reduced motion behavior, accessibility state, internal anchors, and CSP hashes. Run `sh -n portfolio.sh` for syntax and `sh tests/funnel.sh` for a mocked check of publish, unpublish, and hostname collisions. The optional `python3 test_portfolio.py` checks the site in Chromium at four viewport widths; install Playwright and its Chromium distribution first (`python -m playwright install chromium`). GitHub Actions runs the logic and browser checks; no workflow deploys or publishes the home server.
+Run `node test_replay.mjs` to validate all four steps, ledger counts, playback and reset, reduced motion behavior, accessibility state, internal anchors, and CSP hashes. Run `sh -n portfolio.sh` for syntax and `sh tests/funnel.sh` for a mocked check of publish, unpublish, and hostname collisions. The optional `python3 test_portfolio.py` checks the site in Chromium at five viewport widths (320, 390, 768, 1440 and 2048 CSS pixels); install Playwright and its Chromium distribution first (`python -m playwright install chromium`). GitHub Actions runs the logic and browser checks; no workflow deploys or publishes the home server.

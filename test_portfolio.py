@@ -9,7 +9,7 @@ preview.mkdir(exist_ok=True)
 url = (root / "public" / "index.html").as_uri()
 with sync_playwright() as p:
     chromium = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"), args=["--no-sandbox"])
-    for width, height in [(320,740),(390,844),(768,1024),(1440,900)]:
+    for width, height in [(320,740),(390,844),(768,1024),(1440,900),(2048,936)]:
         page = chromium.new_page(viewport={"width":width,"height":height}, reduced_motion="reduce", device_scale_factor=1)
         errors = []
         requests = []
@@ -20,6 +20,43 @@ with sync_playwright() as p:
         assert page.get_by_role("heading",level=1).count() == 1
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), width
         assert page.locator("#naive").inner_text() == "0"
+        assert page.locator("#garage").get_attribute("data-world") == "pit"
+        assert page.get_by_role("button", name="Spin", exact=True).get_attribute("aria-pressed") == "false"
+        canvas = page.locator("#race-car")
+        canvas.scroll_into_view_if_needed()
+        get_render = lambda: canvas.evaluate("""el => {
+            const c = el.getContext('2d');
+            const pixels = c.getImageData(0,0,el.width,el.height).data;
+            let reds = 0;
+            for(let i=0;i<pixels.length;i+=4)
+                if(pixels[i] > 110 && pixels[i] > pixels[i+1] * 1.8 && pixels[i+3] > 230) reds++;
+            return { reds, frame: el.toDataURL() };
+        }""")
+        start = get_render()
+        assert start["reds"] > 100, (width, start["reds"])
+        right = page.get_by_role("button", name="Rotate car right")
+        right.focus()
+        right.press("Enter")
+        assert get_render()["frame"] != start["frame"], width
+        for button, world, term in [
+            ("Fullmetal", "fma", "Edward"),
+            ("Tokyo", "tokyo", "Takemichi"),
+            ("Pit wall", "pit", "Formula 1"),
+        ]:
+            mode = page.get_by_role("button",name=button,exact=True)
+            mode.click()
+            assert page.locator("#garage").get_attribute("data-world") == world
+            assert mode.get_attribute("aria-pressed") == "true"
+            assert term in page.locator("#garage-readout").inner_text()
+            if width == 390 and world != "pit":
+                page.locator("#garage").screenshot(path=str(preview / f"garage-{world}-390.png"))
+        assert page.evaluate("""() => {
+            const title = document.querySelector('#hero-title');
+            const range = document.createRange();
+            range.selectNodeContents(title);
+            const bounds = title.getBoundingClientRect();
+            return Array.from(range.getClientRects()).every(r => r.left >= bounds.left - 2 && r.right <= bounds.right + 2);
+        }"""), width
         page.get_by_role("button",name="04 Replay").click()
         assert page.locator("#naive").inner_text() == "2" and page.locator("#safe").inner_text() == "1"
         assert page.get_by_role("status").inner_text().endswith("With guard: 1.")
@@ -39,9 +76,22 @@ with sync_playwright() as p:
     page=chromium.new_page(reduced_motion="no-preference")
     page.goto(url)
     page.get_by_role("button",name="Play sequence").click()
-    expect(page.locator('#naive')).to_have_text('2')
-    expect(page.locator('#safe')).to_have_text('1')
+    expect(page.locator("#naive")).to_have_text("2")
+    expect(page.locator("#safe")).to_have_text("1")
+    car = page.locator("#race-car")
+    car.scroll_into_view_if_needed()
+    before = car.evaluate("el => el.toDataURL()")
+    page.get_by_role("button",name="Spin",exact=True).click()
+    page.get_by_role("button",name="Pause",exact=True).click()
+    assert page.get_by_role("button",name="Spin",exact=True).get_attribute("aria-pressed") == "false"
+    # Check real pointer drag independent of the opt-in animation.
+    bounds = car.bounding_box()
+    page.mouse.move(bounds["x"] + bounds["width"]*.4, bounds["y"] + bounds["height"]*.5)
+    page.mouse.down()
+    page.mouse.move(bounds["x"] + bounds["width"]*.61, bounds["y"] + bounds["height"]*.5, steps=5)
+    page.mouse.up()
+    assert car.evaluate("el => el.toDataURL()") != before
     page.get_by_role("button",name="Play sequence").wait_for()
     page.close()
     chromium.close()
-print("PASS: Chromium 320/390/768/1440 px; controls, reduced motion, animated replay, case studies, no external requests or console errors.")
+print("PASS: Chromium 320/390/768/1440/2048 px; three garage scenes, canvas rendering, keyboard/drag rotation, replay, case studies, and no external requests.")

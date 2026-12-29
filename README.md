@@ -16,7 +16,7 @@ cd nathan
 sh portfolio.sh start
 ```
 
-Open the login URL if Tailscale prompts. Use the same tailnet as your other sites. This provisions a separate userspace node, `nathan`, and does not use host networking, publish Docker host ports, or edit the wedding/lab nodes. Only the read-only `public` directory is mounted. Funnel exposes exactly two files, the HTML homepage and the separately pinned `assets/sf26.js`. No directory listing or backend is published.
+Open the login URL if Tailscale prompts. Use the same tailnet as your other sites. This provisions a separate userspace node, `nathan`, and does not use host networking, publish Docker host ports, or edit the wedding/lab nodes. Only the read-only `public` directory is mounted. Funnel exposes three individual files: the HTML homepage, the separately pinned `assets/sf26.js`, and the Rule Replay Lab HTML. No directory listing or backend is published.
 
 - **Private preview (tailnet members permitted by your policy):** `sh portfolio.sh private`
 - **Public recruiter link (no viewer account needed):** `sh portfolio.sh public`
@@ -41,3 +41,8 @@ Run `node test_replay.mjs` to validate all four steps, ledger counts, playback a
 ### Desktop and mobile models
 
 The desktop mesh is an original illustration of the 2026 SF-26 launch configuration, using the [Formula 1 launch gallery](https://www.formula1.com/it-IT/latest/article/gallery-check-out-every-angle-of-ferraris-2026-f1-car.7HdOPtJJwN5VHJ8XAWVtuS) for the shape and color blocking. It is not a team CAD file and includes no imported mesh, official logo, sponsor decal, or remote texture. Desktop viewports at least 1100 CSS pixels wide with a fine pointer and hover support load a separate integrity-checked asset. Phones and touch-only tablets never request that file, even with a wide viewport. A missing or invalid asset falls back to the original generic model. Both models use the same scene and scroll behavior. Run `python3 repin.py` after editing the asset or inline code.
+
+
+## Rule Replay Lab
+
+The page at `/projects/rule-replay-lab` is a built, self-contained copy of `demo.html` from [its independent source repository](https://github.com/nathannunes/rule-replay-lab). On the existing portfolio host, run `git pull --ff-only && sh portfolio.sh public` from this checkout to register the additional single-file Funnel mapping. No container rebuild or new port is needed. The public route remains unavailable until the host applies the mapping.

@@ -82,6 +82,9 @@ with sync_playwright() as p:
         page.get_by_text("Read the design decision",exact=True).first.click()
         assert page.locator("details").first.get_attribute("open") is not None
         page.locator("details summary").first.click()
+        lab_card = page.locator("#rule-replay-lab")
+        expect(lab_card.get_by_role("heading", name="Rule Replay Lab")).to_be_visible()
+        assert lab_card.get_by_role("link").get_attribute("href") == "/projects/rule-replay-lab"
         card = page.locator("#cohort-sentinel")
         expect(card.get_by_role("heading", name="Cohort Sentinel")).to_be_visible()
         card.get_by_text("See what row counts missed").click()

@@ -19,11 +19,13 @@ exec "$@"
 MOCK
 chmod +x "$temp/docker" "$temp/sudo"
 TEST_DNS=nathan.tail7c3c5a.ts.net sh portfolio.sh public
+grep -Fx 'exec nathan tailscale funnel --bg --https=443 --set-path=/projects/rule-replay-lab /portfolio/projects/rule-replay-lab.html' "$TEST_LOG"
 grep -Fx 'exec nathan tailscale funnel --bg --https=443 /portfolio/index.html' "$TEST_LOG"
 grep -Fx 'exec nathan tailscale funnel --bg --https=443 --set-path=/assets/sf26.js /portfolio/assets/sf26.js' "$TEST_LOG"
 if grep -E 'funnel.* /portfolio/?$' "$TEST_LOG"; then exit 1; fi
 : > "$TEST_LOG"
 sh portfolio.sh private
+grep -Fx 'exec nathan tailscale serve --bg --https=443 --set-path=/projects/rule-replay-lab /portfolio/projects/rule-replay-lab.html' "$TEST_LOG"
 grep -Fx 'exec nathan tailscale serve --bg --https=443 --set-path=/assets/sf26.js /portfolio/assets/sf26.js' "$TEST_LOG"
 : > "$TEST_LOG"
 if TEST_DNS=nathan-1.tail7c3c5a.ts.net sh portfolio.sh public; then exit 1; fi
@@ -32,6 +34,7 @@ if grep -F ' funnel ' "$TEST_LOG"; then exit 1; fi
 if TEST_LABEL=unrelated sh portfolio.sh public; then exit 1; fi
 if grep -F 'exec nathan' "$TEST_LOG"; then exit 1; fi
 sh portfolio.sh unpublish
+grep -Fx 'exec nathan tailscale funnel --https=443 --set-path=/projects/rule-replay-lab off' "$TEST_LOG"
 grep -Fx 'exec nathan tailscale funnel --https=443 off' "$TEST_LOG"
 grep -Fx 'exec nathan tailscale funnel --https=443 --set-path=/assets/sf26.js off' "$TEST_LOG"
 printf '%s\n' 'PASS: correct hostname, no publish on collision, unrelated container untouched, unpublish scoped to nathan.'

@@ -1,6 +1,6 @@
 # nathan | Engineering portfolio
 
-**Nightshift Garage** is a standalone static portfolio with a floating full-bleed hero and three selectable scenes (Tokyo is the default): a Formula 1 pit wall and an original Ferrari-red open-wheel model, Fullmetal Alchemist’s Equivalent Exchange, and Tokyo Revengers’ twelve-year leap. The car flies in on load. Native scrolling scrubs the car and an independent telemetry beacon across the lab, projects, experience and finish line. The Motion button and OS reduced-motion setting can turn off the scene; drag, arrow controls and opt-in Spin remain available at the hero. The references are fan tributes; the illustrations and car mesh are made for this site, not official assets. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. An engraved-style Bodoni Moda subset is embedded under the SIL Open Font License (see FONT-LICENSE.txt). No font CDN, analytics, or package manager is needed when loading the site.
+**Nightshift Garage** is a standalone static portfolio with a floating full-bleed hero and three selectable scenes (Tokyo is the default): a Formula 1 pit wall and an original 2026 SF-26 study on desktop (the lightweight generic open-wheel model stays on phones), Fullmetal Alchemist’s Equivalent Exchange, and Tokyo Revengers’ twelve-year leap. The car flies in on load. Native scrolling scrubs the car and an independent telemetry beacon across the lab, projects, experience and finish line. The Motion button and OS reduced-motion setting can turn off the scene; drag, arrow controls and opt-in Spin remain available at the hero. The references are fan tributes; the illustrations and car mesh are made for this site, not official assets. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. An engraved-style Bodoni Moda subset is embedded under the SIL Open Font License (see FONT-LICENSE.txt). No font CDN, analytics, or package manager is needed when loading the site.
 
 ## Preview
 
@@ -16,7 +16,7 @@ cd nathan
 sh portfolio.sh start
 ```
 
-Open the login URL if Tailscale prompts. Use the same tailnet as your other sites. This provisions a separate userspace node, `nathan`, and does not use host networking, publish Docker host ports, or edit the wedding/lab nodes. Only the read-only `public` directory is mounted, and the sole Funnel target is `index.html`.
+Open the login URL if Tailscale prompts. Use the same tailnet as your other sites. This provisions a separate userspace node, `nathan`, and does not use host networking, publish Docker host ports, or edit the wedding/lab nodes. Only the read-only `public` directory is mounted. Funnel exposes exactly two files, the HTML homepage and the separately pinned `assets/sf26.js`. No directory listing or backend is published.
 
 - **Private preview (tailnet members permitted by your policy):** `sh portfolio.sh private`
 - **Public recruiter link (no viewer account needed):** `sh portfolio.sh public`
@@ -28,7 +28,7 @@ The public command checks that the node is named `nathan.tail7c3c5a.ts.net` befo
 
 ## Updating
 
-From this checkout, use `git pull --ff-only` to deploy newly committed site changes. Content, CSS, art, and replay are in `public/index.html`. After editing CSS or JavaScript, run `python3 repin.py` to refresh the browser security hashes. The site is bind-mounted, so content changes don't require a container rebuild. Don't move the project directory while the container is bound to it.
+From this checkout, use `git pull --ff-only`. On the first update to the desktop SF-26 version, run `sh portfolio.sh public` again to map the new model file. This does not recreate the container or change the URL. Content, CSS, art, and replay are in `public/index.html`. After editing CSS or JavaScript, run `python3 repin.py` to refresh the browser security hashes. The site is bind-mounted, so content changes don't require a container rebuild. Don't move the project directory while the container is bound to it.
 
 Design references: [Alejandro Gomez](https://alejandro-gomez.vercel.app/) for immediate role/contact clarity, [Lewis Hadden](https://portfolio.lewishadden.com/) for a navigable world, [Francesco Michelini](https://www.francescomichelini.com/) for using an interactive 3D object as the focal point, and [Joonas Sandell](https://joonassandell.com/) for letting case studies breathe. Earlier references: the [r/webdev portfolio thread](https://www.reddit.com/r/webdev/comments/1g46qod/favourite_dev_portfolios/), [Brittany Chiang](https://brittanychiang.com/) for scannable work and experience, and [Bruno Simon](https://bruno-simon.com/) for making the portfolio itself interactive. The design and replay here are independently implemented.
 
@@ -37,3 +37,7 @@ Tailscale sources: [Docker parameters](https://tailscale.com/docs/features/conta
 ## Verification
 
 Run `node test_replay.mjs` to validate all four steps, ledger counts, playback and reset, reduced motion behavior, accessibility state, internal anchors, and CSP hashes. Run `sh -n portfolio.sh` for syntax and `sh tests/funnel.sh` for a mocked check of publish, unpublish, and hostname collisions. The optional `python3 test_portfolio.py` checks the site in Chromium at five viewport widths (320, 390, 768, 1440 and 2048 CSS pixels); install Playwright and its Chromium distribution first (`python -m playwright install chromium`). GitHub Actions runs the logic and browser checks; no workflow deploys or publishes the home server.
+
+### Desktop and mobile models
+
+The desktop mesh is an original illustration of the 2026 SF-26 launch configuration, using the [Formula 1 launch gallery](https://www.formula1.com/it-IT/latest/article/gallery-check-out-every-angle-of-ferraris-2026-f1-car.7HdOPtJJwN5VHJ8XAWVtuS) for the shape and color blocking. It is not a team CAD file and includes no imported mesh, official logo, sponsor decal, or remote texture. Desktop viewports at least 1100 CSS pixels wide with a fine pointer and hover support load a separate integrity-checked asset. Phones and touch-only tablets never request that file, even with a wide viewport. A missing or invalid asset falls back to the original generic model. Both models use the same scene and scroll behavior. Run `python3 repin.py` after editing the asset or inline code.

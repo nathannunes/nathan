@@ -18,6 +18,13 @@ check_dns() {
     exit 1
   fi
 }
+publish_files() {
+  method=$1
+  test -r "$PWD/public/assets/sf26.js" || { echo "Missing public/assets/sf26.js; pull the complete checkout" >&2; exit 1; }
+  ts "$method" --bg --https=443 --set-path=/assets/sf26.js /portfolio/assets/sf26.js
+  ts "$method" --bg --https=443 /portfolio/index.html
+  ts "$method" status
+}
 case "${1:-start}" in
   start)
     if d inspect --type container "$NODE" >/dev/null 2>&1; then
@@ -40,11 +47,13 @@ case "${1:-start}" in
     d exec -it "$NODE" tailscale up --hostname="$NODE" --accept-dns=false
     ;;
   private)
-    ours; ts serve --bg --https=443 /portfolio/index.html; ts serve status ;;
+    ours; publish_files serve ;;
   public)
-    ours; check_dns; ts funnel --bg --https=443 /portfolio/index.html; ts funnel status ;;
+    ours; check_dns; publish_files funnel ;;
   unpublish)
-    ours; ts funnel --https=443 off ;;
+    ours
+    if ts funnel --https=443 --set-path=/assets/sf26.js off; then :; fi
+    ts funnel --https=443 off ;;
   status)
     ours; ts serve status ;;
   stop)

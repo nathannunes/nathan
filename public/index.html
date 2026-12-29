@@ -11,7 +11,7 @@
 <meta property="og:title" content="Nathan Nunes | Software Engineer">
 <meta property="og:description" content="See a red race car enter and travel as you scroll through Nightshift Garage, then explore Nathan Nunes’s reliability demos and engineering case studies.">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-u1YYSTAw6wx8KKrUOqSZA0ea4A4iMU4U+tj31u8VNK0='; script-src 'sha256-9xXq6GinVWKRnHHR9jLY2/wsbVnCzxGJAjRJIgghxvQ='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-RRVJN4CHYgiPL2ytAY6DP2troKwTWUEDQPDHMeOq6Fc='; script-src 'sha256-gRS/Wx4YTJJUVVGEOCbzVOXj+aweB3TLIIDgi5VXNJM=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Nathan Nunes | Software Engineer</title>
 <!-- Display font: Bodoni Moda, SIL OFL 1.1. See FONT-LICENSE.txt in the repository. -->
 <style>
@@ -292,6 +292,8 @@ html{scroll-padding-top:78px}
   .flight-hud button{min-width:72px}
 }
 @media(prefers-reduced-motion:reduce){.flight-scene{display:none!important}.flight-active #race-car{opacity:1}}
+ .model-credit{margin-top:5px;color:#e8cad9;font-size:.59rem;text-transform:uppercase}
+.model-credit[hidden]{display:none}.model-credit a{text-underline-offset:3px;color:#fed7b7}
 </style>
 </head>
 <body id="top">
@@ -319,7 +321,7 @@ html{scroll-padding-top:78px}
   <button id="flight-toggle" type="button" aria-pressed="true" aria-label="Scroll animation">Motion on</button>
 </div>
 
-<section class="hero" id="garage" data-world="tokyo" aria-labelledby="hero-title">
+<section class="hero" id="garage" data-world="tokyo" data-mesh="generic" aria-labelledby="hero-title">
 <div class="scene-backdrop" aria-hidden="true">
 <svg class="bay-bg city" viewBox="0 0 640 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
@@ -397,6 +399,7 @@ html{scroll-padding-top:78px}
 <button type="button" id="car-right" aria-label="Rotate car right">→</button>
 </div></div>
 <p id="garage-readout" class="bay-readout" aria-live="polite">Tokyo Revengers after dark. Scroll to follow the car, or drag to turn it.</p>
+<p class="model-credit mono" id="model-credit" hidden>2026 SF-26 · original 3D study · <a href="https://www.formula1.com/it-IT/latest/article/gallery-check-out-every-angle-of-ferraris-2026-f1-car.7HdOPtJJwN5VHJ8XAWVtuS">Launch reference ↗</a></p>
 <noscript><p class="bay-readout">Enable JavaScript to rotate the original race-car model and switch scenes.</p></noscript>
 </div>
 </div></div></section>
@@ -494,12 +497,23 @@ if (typeof document.createElement === 'function') (() => {
       garage.dataset.world = key;
       for (const b of garage.querySelectorAll('button[data-world]')) b.setAttribute('aria-pressed', String(b === mode));
       [byId('garage-title').textContent,byId('bay-caption').textContent,byId('garage-readout').textContent] = worlds[key];
+      refreshGarageCaption();
       if (ctx) {render();queueFlight();}
     });
   }
   if (!ctx) return;
+  function refreshGarageCaption() {
+    const isSF26=garage.dataset.mesh==='sf26';
+    byId('model-credit').hidden=!isSF26;
+    byId('bay-caption').textContent=isSF26?'SF-26 / 2026':worlds[garage.dataset.world][1];
+    if(garage.dataset.world==='pit' && isSF26){
+      byId('garage-readout').textContent='SF-26 launch-spec illustration. Drag to turn it or scroll to follow the flight.';
+    }
+  }
 
   const faces = [];
+  let activeFaces = faces;
+  let meshRevision = 0;
   const metal = [237,31,55], bright = [255,72,85], edge = [142,15,35], black = [38,36,43];
   const tire = [43,42,49], rubber = [32,30,37], rim = [100,106,124], silver = [194,205,216], gold = [243,177,86];
   const face = (color, points) => faces.push({color, points});
@@ -606,13 +620,21 @@ if (typeof document.createElement === 'function') (() => {
     paint.save();paint.translate(w*.5,h*.70);paint.scale(1,.44);paint.translate(-w*.5,-h*.70);
     paint.fillStyle=shadow;paint.fillRect(0,0,w,h);paint.restore();
     const drawQueue=[];
-    for(const part of faces){
+    for(const part of activeFaces){
       const v=part.points.map(cam),p=v.map(project);
-      const a=v[1].map((x,i)=>x-v[0][i]),b=v[2].map((x,i)=>x-v[0][i]);
-      const normal=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
-      const m=Math.hypot(...normal)||1,inc=(normal[0]*sun[0]+normal[1]*sun[1]+normal[2]*sun[2])/m;
-      const illum=.63+.39*Math.abs(inc);
-      const col=part.color.map((n,i)=>Math.min(255,Math.round(n*illum+(i===2?8:4))));
+      if(!part.normal){
+        const [v0,v1,v2]=part.points;
+        const a=v1.map((x,i)=>x-v0[i]),b=v2.map((x,i)=>x-v0[i]);
+        const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+        const m=Math.hypot(...n)||1;
+        part.normal=n.map(axis=>axis/m);
+      }
+      const [nx,ny,nz]=part.normal;
+      const sx=nx*c-ny*s,sy=nx*s+ny*c;
+      const inc=Math.abs(sx*sun[0]+sy*sun[1]+nz*sun[2]);
+      const illum=.62+.40*inc;
+      const reflected=part.shine?part.shine*Math.pow(Math.abs(sx*.31+sy*.22+nz*.92),16)*99:0;
+      const col=part.color.map((n,i)=>Math.min(255,Math.round(n*illum+reflected+(i===2?8:4))));
       drawQueue.push({p,col,d:p.reduce((sum,f)=>sum+f[2],0)/p.length});
     }
     drawQueue.sort((a,b)=>a.d-b.d);
@@ -683,7 +705,7 @@ if (typeof document.createElement === 'function') (() => {
   const clamp = (value, lo=0, hi=1)=>Math.max(lo,Math.min(hi,value));
   const ease = p=>p*p*(3-2*p);
   const mix = (a,b,t)=>a+(b-a)*t;
-  let cinematicOn=false, flightRaf=0, intro=0, phase=0, flightTime=0, lastDraw=NaN, paintedTheme='';
+  let cinematicOn=false, flightRaf=0, intro=0, phase=0, flightTime=0, lastDraw=NaN, paintedTheme='', paintedMesh=-1;
   let layout=null, layoutDirty=true, bypassIntro=window.scrollY>20;
 
   function measureFlight(){
@@ -757,9 +779,9 @@ if (typeof document.createElement === 'function') (() => {
     const clarity=layout.desktop?1:1-.27*cross;
     transport.style.transform='translate3d('+displayX.toFixed(2)+'px,'+displayY.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+tilt.toFixed(2)+'deg) scale('+scale.toFixed(4)+')';
     transport.style.opacity=(alpha*clarity*clamp(launch*2.3)).toFixed(3);
-    if(Math.abs(lastDraw-carAngle)>.002||!Number.isFinite(lastDraw)||paintedTheme!==garage.dataset.world){
+    if(Math.abs(lastDraw-carAngle)>.002||!Number.isFinite(lastDraw)||paintedTheme!==garage.dataset.world||paintedMesh!==meshRevision){
       render(movieCanvas,carAngle);
-      lastDraw=carAngle;paintedTheme=garage.dataset.world;
+      lastDraw=carAngle;paintedTheme=garage.dataset.world;paintedMesh=meshRevision;
     }
     // The beacon takes its own continuous route, never changing sides in a single frame.
     const beaconRoute=layout.desktop
@@ -806,6 +828,40 @@ if (typeof document.createElement === 'function') (() => {
   motionQuery.addEventListener?.('change',e=>{bypassIntro=true;setFlight(!e.matches);});
   setFlight(!motionQuery.matches);
   size();
+
+  // Do not insert the asset tag on phones, tablets, or narrow desktop windows.
+  // Pin the separate same-origin file so only this model script can execute.
+  const SF26_INTEGRITY = 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI=';
+  const SF26_REVISION = 'ba16f7800da6';
+  const desktopModel=window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)');
+  let cachedSF26=null, requestedSF26=false;
+  function useMesh(mesh,key){
+    if(activeFaces===mesh)return;
+    activeFaces=mesh;meshRevision++;
+    garage.dataset.mesh=key;
+    refreshGarageCaption();
+    render();
+    queueFlight();
+  }
+  function chooseModel(){
+    if(!desktopModel.matches){useMesh(faces,'generic');return;}
+    if(cachedSF26){useMesh(cachedSF26,'sf26');return;}
+    if(requestedSF26||!['https:','http:'].includes(window.location.protocol))return;
+    requestedSF26=true;
+    const script=document.createElement('script');
+    script.integrity=SF26_INTEGRITY;
+    script.src='assets/sf26.js?v='+SF26_REVISION;
+    script.onload=()=>{
+      if(typeof window.nightshiftBuildSF26!=='function')return;
+      cachedSF26=window.nightshiftBuildSF26();
+      delete window.nightshiftBuildSF26;
+      if(desktopModel.matches)useMesh(cachedSF26,'sf26');
+    };
+    script.onerror=()=>{garage.dataset.desktopFallback='true';};
+    document.head.appendChild(script);
+  }
+  desktopModel.addEventListener?.('change',chooseModel);
+  chooseModel();
 })();
 </script>
 </body>

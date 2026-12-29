@@ -153,6 +153,22 @@ with sync_playwright() as p:
         assert car.get_attribute("style")!=lab_car
         assert drone.get_attribute("style")!=lab_drone
         page.screenshot(path=str(preview/f"sequence-work-{width}.png"))
+        pad=page.locator("#finish-pad")
+        expect(pad).to_have_attribute("data-arrival","waiting")
+        page.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+        expect(scene).to_have_attribute("data-chapter","4",timeout=3500)
+        expect(pad).to_have_attribute("data-arrival","parked",timeout=3500)
+        al=page.get_by_role("img",name="Alphonse Elric in his steel armor, waiting at the finish line")
+        expect(al).to_be_visible()
+        expect(al).to_have_css("opacity","1",timeout=1800)
+        slot=page.locator("#finish-car-slot").bounding_box()
+        body=car.bounding_box()
+        armor=al.bounding_box()
+        assert abs(slot["x"]+slot["width"]/2-body["x"]-body["width"]/2)<25, (width,slot,body)
+        assert abs(slot["y"]+slot["height"]/2-body["y"]-body["height"]/2)<25, (width,slot,body)
+        assert armor["x"]>slot["x"]+slot["width"]*.8
+        assert page.get_by_role("link",name="Connect on LinkedIn",exact=False).is_visible()
+        page.screenshot(path=str(preview/f"sequence-finish-{width}.png"))
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         expect(scene).to_have_attribute("data-chapter","0",timeout=3500)
         expect(car).to_have_attribute("style",home_car,timeout=3500)
@@ -165,6 +181,13 @@ with sync_playwright() as p:
         page.emulate_media(reduced_motion="reduce")
         expect(scene).to_be_hidden()
         expect(motion).to_be_hidden()
+        page.evaluate("window.scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})")
+        expect(pad).to_have_attribute("data-arrival","parked")
+        expect(al).to_be_visible()
+        assert page.locator("#finish-static-car").evaluate("""el => {
+            const p=el.getContext('2d').getImageData(320,185,1,1).data;
+            return el.toDataURL().length>1500;
+        }""")
         assert not errors, errors
         page.close()
     chromium.close()

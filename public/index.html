@@ -11,7 +11,7 @@
 <meta property="og:title" content="Nathan Nunes | Software Engineer">
 <meta property="og:description" content="See a red race car enter and travel as you scroll through Nightshift Garage, then explore Nathan Nunes’s reliability demos and engineering case studies.">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hdT51/iL4srAigbTjgQwTFTmA3yfByJJh2uJ+Lij+OE='; script-src 'sha256-h3lXHPjoP806cuFveUtZfz3mHuC64WclMru+V8nuKVU=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-KtWqMj7I7sQ1o6Zw5DSAPySnEATlbMLnovpOS5ocNjM='; script-src 'sha256-6sQkahbYVl/XbeLhMjVf84ELu9t6vDbUKcr6jrKUx+E=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Nathan Nunes | Software Engineer</title>
 <!-- Display font: Bodoni Moda, SIL OFL 1.1. See FONT-LICENSE.txt in the repository. -->
 <style>
@@ -303,6 +303,29 @@ html{scroll-padding-top:78px}
 @keyframes edward-reveal{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
 @media(max-width:840px){.edward-pitcrew{width:clamp(94px,25vw,166px);right:4%;bottom:3%}}
 @media(max-width:365px){.edward-pitcrew{width:86px;right:2%}}
+/* Final stop: the live car docks beside Al, not over the contact links. */
+.contact.finish{background:radial-gradient(ellipse at 75% 55%,#422b3f 0,transparent 64%),#15101c;color:var(--ink);border-top:1px solid #654354}
+.contact.finish .mono{color:#ffccaa}
+.contact.finish h2{color:#fff0df}
+.contact.finish p{color:#ead8e1;max-width:44ch}
+.contact.finish .btn{border-color:#8b657e;background:#2d2033}
+.contact.finish .btn:hover{background:#493246;color:#ffd1a5}
+.contact.finish .finish-layout{display:grid;grid-template-columns:minmax(0,.87fr) minmax(0,1.13fr);gap:clamp(25px,5vw,95px);align-items:center;padding-block:48px;background:none}
+.flight-active .contact.finish .finish-layout{position:relative;z-index:auto;background:none}
+.finish-copy{position:relative;z-index:2}
+.finish-pad{position:relative;min-width:0;aspect-ratio:650/380;min-height:220px;border-block:1px solid #a078875f;background:radial-gradient(ellipse at 61% 60%,#9f4c7945,transparent 72%);--arrival:#ffcca4}
+.finish-pad[data-arrival=parked]{--arrival:#ffdfb8;border-color:#d8988a}
+.finish-rune{position:absolute;width:67%;height:100%;left:9%;top:0;opacity:.37;stroke:var(--arrival);fill:none;filter:drop-shadow(0 0 12px #f67f9e7a);pointer-events:none}
+.finish-label,.finish-text{position:absolute;z-index:2;font-family:var(--mono);font-size:clamp(.59rem,1.05vw,.72rem);letter-spacing:.075em;color:var(--arrival);pointer-events:none}
+.finish-label{top:10px;left:12px}
+.finish-text{bottom:10px;right:12px}
+#finish-car-slot{position:absolute;width:72%;height:82%;left:0;top:6%;pointer-events:none}
+#finish-static-car{width:100%;height:100%;display:block}
+.flight-active #finish-static-car{opacity:0}
+.alphonse-finish{position:absolute;bottom:6%;right:4%;width:30%;height:auto;max-height:91%;z-index:2;filter:drop-shadow(0 0 11px #e0b3ff4d);pointer-events:none}
+.flight-active .finish-pad[data-arrival=waiting] .alphonse-finish{opacity:0;transform:translateY(9px)}
+.alphonse-finish{transition:opacity .45s ease,transform .45s ease}
+@media(max-width:840px){.contact.finish .finish-layout{grid-template-columns:1fr;padding-block:37px 21px;gap:23px}.finish-pad{min-height:190px}.finish-text{font-size:.61rem}}
 </style>
 </head>
 <body id="top">
@@ -493,7 +516,67 @@ html{scroll-padding-top:78px}
 <li><div><h3>Amdocs</h3><span class="mono">Software Developer · Telecom</span></div><p>Worked on Java and Spring services for Kafka-backed billing workflows and contributed to React and TypeScript interfaces.</p></li>
 <li><div><h3>National Stock Exchange IT</h3><span class="mono">Associate Systems Analyst</span></div><p>Supported Linux production environments and worked within formal change controls.</p></li>
 <li><div><h3>Clemson University</h3><span class="mono">M.S. Computer Science</span></div><p>Focused on networking and security, and human-computer interaction.</p></li></ul><div class="toolkit mono" aria-label="Selected technologies"><span>Java / Spring</span><span>Kafka</span><span>Python</span><span>SQL</span><span>React / TypeScript</span><span>Linux</span><span>Docker</span></div></section>
-<section id="contact" class="contact" aria-labelledby="contact-title"><div class="flight-dock" aria-hidden="true"></div><div class="wrap"><div class="mono">04 / Contact</div><h2 id="contact-title">Let’s talk systems.</h2><p>I’m open to backend, integrations, and technical solutions roles, especially with English-speaking teams in France.</p><div class="actions"><a class="btn" href="https://www.linkedin.com/in/nathan-o-nunes/">Connect on LinkedIn ↗</a><a class="btn" href="https://github.com/nathannunes">Browse GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798554828824/single-media-viewer/">View résumé ↗</a></div></div></section>
+<section id="contact" class="contact finish" aria-labelledby="contact-title"><div class="wrap finish-layout">
+<div class="finish-copy"><div class="mono">04 / Contact</div><h2 id="contact-title">Let’s talk systems.</h2><p>I’m open to backend, integrations, and technical solutions roles, especially with English-speaking teams in France.</p><div class="actions"><a class="btn" href="https://www.linkedin.com/in/nathan-o-nunes/">Connect on LinkedIn ↗</a><a class="btn" href="https://github.com/nathannunes">Browse GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798554828824/single-media-viewer/">View résumé ↗</a></div></div>
+<div class="finish-pad" id="finish-pad" data-arrival="parked">
+<span class="finish-label">◇ 05 / FINISH LINE</span>
+<svg viewBox="0 0 260 260" class="finish-rune" aria-hidden="true">
+  <g transform="translate(130 130)" stroke-width=".8"><circle r="107"/><circle r="96" stroke-dasharray="1 4"/><circle r="80"/><circle r="64"/><path d="M0-95 82 47H-82ZM0 95 82-47H-82ZM0-80 80 0 0 80-80 0Z"/><circle r="23"/><path d="M-118 0h236M0-118v236" opacity=".44"/></g>
+  </svg>
+<div id="finish-car-slot" aria-hidden="true"><canvas id="finish-static-car" width="640" height="365"></canvas></div>
+<svg id="alphonse-finish" class="alphonse-finish" role="img" aria-label="Alphonse Elric in his steel armor, waiting at the finish line" viewBox="0 0 212 355">
+  <defs>
+    <linearGradient id="al-steel" x1="0" y1=".15" x2="1" y2=".8"><stop stop-color="#e0eff9"/><stop offset=".28" stop-color="#9baec4"/><stop offset=".63" stop-color="#5a6d88"/><stop offset="1" stop-color="#28354d"/></linearGradient>
+    <linearGradient id="al-shade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7e93af"/><stop offset=".5" stop-color="#45546f"/><stop offset="1" stop-color="#262e46"/></linearGradient>
+    <radialGradient id="al-shadow"><stop stop-color="#040a14" stop-opacity=".87"/><stop offset="1" stop-color="#040a14" stop-opacity="0"/></radialGradient>
+    <radialGradient id="al-eye-haze"><stop stop-color="#ffe29b" stop-opacity=".85"/><stop offset="1" stop-color="#fa743f" stop-opacity="0"/></radialGradient>
+  </defs>
+  <ellipse cx="110" cy="331" rx="95" ry="17" fill="url(#al-shadow)"/>
+  <g stroke="#20283b" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.25">
+    <!-- Armored boots and articulated greaves. -->
+    <path fill="#2d354b" d="m62 203 90-3 14 30-8 58 8 27-14 9-31-7-5-25-10-38-7 37-8 27-28 8-18-4 11-23-8-60z"/>
+    <path fill="url(#al-steel)" d="m53 227 36-5 12 19-5 26-13 28-26 3-9-43zm69 4 31-9 10 24-8 48-26 3-11-27-6-25z"/>
+    <path fill="#46617b" stroke="none" d="m56 260 32-6-6 13-24 14zm74 13 21-10-4 19-18 7z"/>
+    <path fill="url(#al-steel)" d="m57 293 29-4 8 15-4 15-22 11-31-1-10-6 4-11zm72 0 26-4 12 14 24 11 2 10-15 6-40-3-11-9z"/>
+    <path fill="#4b6684" stroke="none" d="m29 320 30 2 31-9 1 7-22 10-32-1zm99-4 29 7 32-5 3 7-15 5-37-3z"/>
+    <!-- Armor skirt, gorget, breastplate and layered shoulder plates. -->
+    <path fill="url(#al-shade)" d="M63 159 49 191l6 36 23 18 26-16 24 16 31-19 4-35-17-33z"/>
+    <path fill="url(#al-steel)" d="m61 175 45 17 45-21 7 25-16 23-30-5-9 7-28-2-20-13z"/>
+    <path fill="url(#al-steel)" d="m66 101 18-14 21 5 20-4 22 10 19 21-13 50-45 25-45-18-20-48z"/>
+    <path fill="#b5c8d8" stroke="none" d="m66 108 32-9 47 4-16 18-31 7-40-8z" opacity=".83"/>
+    <path fill="#45627b" stroke="none" d="m148 127 14-14-7 52-46 27-2-23 24-15z"/>
+    <path d="m64 145 17 11 24 5 23-7 23-17m-75 35 30 12 28-14m-28-9v23m-48 15 33 14m25 1 38-17" fill="none" stroke="#334561" stroke-width="2.5"/>
+    <path fill="url(#al-steel)" d="m53 91-13 15-11-11 1 15-15 4 11 11-8 16 20 14 24-7 13-18-2-20z"/>
+    <path fill="#b3c5db" stroke="none" d="m47 100-8 16-16 5 13 8 24-10 5-8z"/>
+    <path fill="url(#al-steel)" d="m156 94 18 8 5-15 3 22 19-4-8 14 9 10-10 21-27 5-23-19-3-20z"/>
+    <path fill="#8298b5" stroke="none" d="m164 103 17 17 16-1-8 16-22 8-12-15z"/>
+    <path d="m23 139 16 2 24-13m90 1 20 12 22-10" fill="none" stroke="#4d6482" stroke-width="2.1"/>
+    <!-- One plate gauntlet planted at the hip; the other raised in greeting. -->
+    <path fill="url(#al-shade)" d="m25 150 27 2 7 19-13 31 6 20-12 15-22-4-7-13 5-19-2-21z"/>
+    <path fill="url(#al-steel)" d="m17 175 31 7-5 28-16 18-17-11z"/>
+    <path fill="#8ca4c0" d="m23 216 17-4 12 9-3 12-13 7-15-7-6-9z"/>
+    <path d="m26 224 5 8m3-10 5 7m4-9 4 5" stroke="#425977" stroke-width="1.4"/>
+    <path fill="url(#al-shade)" d="m177 143 13-11 13 5 2 25-16 20-19 3-13-12 8-17z"/>
+    <path fill="url(#al-steel)" d="m182 151 11-40 13 3 3 14-7 30-8 13-16-5z"/>
+    <path fill="url(#al-steel)" d="m192 115-1-10 2-12 5-4 3 13 5-7 4 4-2 17-8 8z"/>
+    <path d="m196 107 7 3m-8 3 7 3" stroke="#506482" stroke-width="1.4"/>
+    <!-- Helmet: asymmetric horn, sharp eye slit and vented jaw. -->
+    <path fill="#3d4962" d="m79 95 7-36 21-13 23 5 18 14 2 28-14 17-34 4z"/>
+    <path fill="url(#al-steel)" d="M77 83l5-22 14-14 17-5 5-20 13-10-2 22 2 15 14 13 4 22-10 13-27 12-26-12z"/>
+    <path fill="#d9edf5" stroke="none" d="m87 66 12-15 15-5 9-16-1 20-13 9-10 10z"/>
+    <path fill="#566e8e" stroke="none" d="m137 63 10 18-10 15-21 10 3-11 8-8 3-14z"/>
+    <path fill="#28243c" d="m87 72 19-9 27 5-2 13-17 9-19-5z"/>
+    <path fill="#f58e6b" stroke="none" d="m92 73 12-4 5 5-10 6zm23 1 13-4-2 8-10 4z"/>
+    <path fill="#ffe0a2" stroke="none" d="m94 73 10-3-4 5zm23 1 9-3-3 4z"/>
+    <path d="m96 88 2 7m6-6 2 8m7-7 1 7m6-9 1 6" stroke="#40536c" stroke-width="1.5"/>
+    <path d="m84 101 18 13 26-5 16-13" fill="none" stroke="#a8bcd0" stroke-width="1.6"/>
+  </g>
+  <ellipse cx="109" cy="74" rx="31" ry="13" fill="url(#al-eye-haze)" opacity=".32"/>
+</svg>
+
+<span class="finish-text">ALPHONSE ELRIC / AT THE LINE</span>
+</div>
+</div></section>
 </main><footer class="footer"><div class="wrap mono"><span>Nathan Nunes / Nightshift Garage</span><a href="#top">Back to top ↑</a></div></footer>
 <script>
 'use strict';
@@ -762,6 +845,7 @@ if (typeof document.createElement === 'function') (() => {
   const atmosphere = byId('flight-atmosphere'), hud = byId('flight-hud');
   const motionButton = byId('flight-toggle'), sector = byId('flight-sector');
   const stage = byId('bay-view');
+  const finishPad = byId('finish-pad'), finishSlot = byId('finish-car-slot'), finishCar = byId('finish-static-car');
   const chapters = [garage,byId('lab'),byId('work'),byId('experience'),byId('contact')];
   const names = ['01 / NIGHTSHIFT GRID','02 / CRASH LAB','03 / SELECTED WORK','04 / EXPERIENCE','05 / FINISH LINE'];
   const clamp = (value, lo=0, hi=1)=>Math.max(lo,Math.min(hi,value));
@@ -780,15 +864,13 @@ if (typeof document.createElement === 'function') (() => {
       [.852,.46,.36,1.45,-13,1],
       [.164,.49,.32,3.62,9,.95],
       [.85,.48,.37,5.25,-12,.98],
-      [.83,.45,.32,6.32,7,.82],
     ];
     const phoneCues=[
       [.58,.18,.80,1.46,-11,.94],
       [.42,.18,.77,3.52,8,.90],
       [.60,.18,.75,5.22,-7,.88],
-      [.57,.18,.66,6.32,5,.77],
     ];
-    chapters.slice(1).forEach((node,index)=>{
+    chapters.slice(1,-1).forEach((node,index)=>{
       const cue=(desktop?desktopCues:phoneCues)[index];
       const target=desktop?absoluteTop(node)+Math.min(node.offsetHeight*.37,350):
         absoluteTop(node.querySelector('.flight-dock')||node)+((node.querySelector('.flight-dock')?.offsetHeight||145)*.5);
@@ -798,6 +880,11 @@ if (typeof document.createElement === 'function') (() => {
       points.push([vw*cue[0],desktop?goal:clamp(target-pos,vh*.23,vh*.76),
         Math.min((vw*cue[2])/768,desktop?.83:.665),cue[3],cue[4],cue[5]]);
     });
+    // The final keyframe is the actual bottom and uses the painted finish slot,
+    // not an estimated viewport position or a separate decorative car.
+    const park=finishSlot.getBoundingClientRect();
+    start.push(Math.max(start.at(-1)+1,stops));
+    points.push([park.left+park.width*.5,park.top+pageY+park.height*.5-stops,park.width/768,5.51,0,1]);
     layout={vw,vh,desktop,start,points};
     layoutDirty=false;
   }
@@ -857,6 +944,9 @@ if (typeof document.createElement === 'function') (() => {
     beacon.style.opacity=(clamp(launch*1.45)*(heroPeeking?.76:.94)).toFixed(3);
     atmosphere.style.transform='translate3d('+displayX.toFixed(2)+'px,'+displayY.toFixed(2)+'px,0) translate(-50%,-50%)';
     atmosphere.style.opacity=(.54+.27*cross).toFixed(3);
+    const parked=i===layout.start.length-2&&progress>=.96;
+    const state=parked?'parked':'waiting';
+    if(finishPad.dataset.arrival!==state)finishPad.dataset.arrival=state;
     if(cinematic.dataset.chapter!==String(cue)){
       cinematic.dataset.chapter=String(cue);sector.textContent=names[cue];
     }
@@ -871,6 +961,8 @@ if (typeof document.createElement === 'function') (() => {
     motionButton.setAttribute('aria-pressed',String(cinematicOn));
     motionButton.textContent=cinematicOn?'Motion on':'Motion off';
     cinematic.dataset.released=String(cinematicOn);
+    finishPad.dataset.arrival=cinematicOn?'waiting':'parked';
+    if(!cinematicOn)render(finishCar,gridYaw-.77);
     hud.hidden=motionQuery.matches;
     if(!cinematicOn&&flightRaf){cancelAnimationFrame(flightRaf);flightRaf=0;}
     phase=window.scrollY;flightTime=0;layoutDirty=true;
@@ -904,6 +996,7 @@ if (typeof document.createElement === 'function') (() => {
     garage.dataset.mesh=key;
     refreshGarageCaption();
     render();
+    if(!cinematicOn)render(finishCar,gridYaw-.77);
     queueFlight();
   }
   function chooseModel(){

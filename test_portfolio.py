@@ -82,6 +82,13 @@ with sync_playwright() as p:
         page.get_by_text("Read the design decision",exact=True).first.click()
         assert page.locator("details").first.get_attribute("open") is not None
         page.locator("details summary").first.click()
+        card = page.locator("#cohort-sentinel")
+        expect(card.get_by_role("heading", name="Cohort Sentinel")).to_be_visible()
+        card.get_by_text("See what row counts missed").click()
+        expect(card.get_by_text("39/100", exact=False)).to_be_visible()
+        assert card.get_by_role("link").get_attribute("href") == "https://github.com/nathannunes/cohort-sentinel"
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth"), width
+        card.get_by_text("See what row counts missed").click()
         assert not errors, errors
         assert not [u for u in requests if u.startswith(("https:", "http:"))], requests
         if width in (390,1440):

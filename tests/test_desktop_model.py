@@ -21,6 +21,9 @@ def check_front_and_edward(page):
         const b=el.getBoundingClientRect();
         return b.left>=stage.left+stage.width*.63 && b.right<=stage.right+1 && b.height>110;
     }""")
+    crew = edward.bounding_box()
+    drone = page.locator("#flight-beacon").bounding_box()
+    assert drone["x"] + drone["width"] < crew["x"] - 6, (drone, crew)
     assert page.locator("#flight-model").evaluate("""el => {
         const w=el.width, rgb=el.getContext('2d').getImageData(0,0,w,el.height).data;
         let l=0,r=0;

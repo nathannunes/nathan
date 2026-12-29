@@ -11,7 +11,7 @@
 <meta property="og:title" content="Nathan Nunes | Software Engineer">
 <meta property="og:description" content="See a red race car enter and travel as you scroll through Nightshift Garage, then explore Nathan Nunes’s reliability demos and engineering case studies.">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hdT51/iL4srAigbTjgQwTFTmA3yfByJJh2uJ+Lij+OE='; script-src 'sha256-4HtAXa9GGhPIbCgo+gGfzlilyizphSWwVrC+7v2eiBM=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-hdT51/iL4srAigbTjgQwTFTmA3yfByJJh2uJ+Lij+OE='; script-src 'sha256-h3lXHPjoP806cuFveUtZfz3mHuC64WclMru+V8nuKVU=' 'sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Nathan Nunes | Software Engineer</title>
 <!-- Display font: Bodoni Moda, SIL OFL 1.1. See FONT-LICENSE.txt in the repository. -->
 <style>
@@ -849,7 +849,7 @@ if (typeof document.createElement === 'function') (() => {
     // The beacon takes its own continuous route, never changing sides in a single frame.
     const beaconRoute=layout.desktop
       ? [[.57,.32],[.91,.24],[.26,.30],[.75,.25],[.91,.25]]
-      : [[.78,.57],[.81,.27],[.19,.27],[.78,.25],[.76,.25]];
+      : [[.20,.58],[.81,.27],[.19,.27],[.78,.25],[.76,.25]];
     const from=beaconRoute[i],to=beaconRoute[i+1];
     const bx=clamp(layout.vw*mix(from[0],to[0],t)-introX*.46+cross*layout.vw*.077,layout.vw*.10,layout.vw*.91);
     const by=clamp(layout.vh*mix(from[1],to[1],t)-introY*.72+cross*layout.vh*.085,layout.vh*.16,layout.vh*.80);

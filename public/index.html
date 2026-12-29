@@ -11,7 +11,7 @@
 <meta property="og:title" content="Nathan Nunes | Software Engineer">
 <meta property="og:description" content="See a red race car enter and travel as you scroll through Nightshift Garage, then explore Nathan Nunes’s reliability demos and engineering case studies.">
 <meta name="color-scheme" content="dark">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+3btSbJTE36vt6Xj0h9mF9E1b23UjreS+vhKX/82CdE='; script-src 'sha256-2fK/XDGPk9uj2oyXPH2U7zlsm/HQIpzQ1D+nHa0P5I4='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-u1YYSTAw6wx8KKrUOqSZA0ea4A4iMU4U+tj31u8VNK0='; script-src 'sha256-9xXq6GinVWKRnHHR9jLY2/wsbVnCzxGJAjRJIgghxvQ='; img-src 'self' data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Nathan Nunes | Software Engineer</title>
 <!-- Display font: Bodoni Moda, SIL OFL 1.1. See FONT-LICENSE.txt in the repository. -->
 <style>
@@ -257,7 +257,7 @@ html{scroll-padding-top:78px}
 .flight-car canvas{display:block;width:100%;height:100%}
 .flight-beacon{filter:drop-shadow(0 0 12px #b09bff8c)}
 .flight-atmosphere{width:min(108vw,1180px);height:min(85vh,820px);
-  background:radial-gradient(ellipse at 65% 54%,#ab3d8e54,transparent 57%),radial-gradient(ellipse at 29% 60%,#574fde42,transparent 58%);
+  background:radial-gradient(ellipse 48% 47% at 52% 50%,#ab3d8e54,transparent 99%),radial-gradient(ellipse 44% 45% at 45% 52%,#574fde42,transparent 99%);
   mix-blend-mode:screen}
 .flight-hud{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:max(12px,env(safe-area-inset-right));z-index:6;display:flex;align-items:center;gap:10px;padding:3px 4px 3px 12px;border:1px solid #846985;border-radius:4px;background:#1b1225f2;color:#ffdfef;font:700 .65rem/1 var(--mono);letter-spacing:.08em}
 .flight-hud[hidden]{display:none}
@@ -693,8 +693,8 @@ if (typeof document.createElement === 'function') (() => {
     const start=[0], stops=Math.max(1,document.documentElement.scrollHeight-vh);
     const points=[[box.left+box.width*.5,box.top+pageY+box.height*.5,box.width/768,0,0,1]];
     const desktopCues=[
-      [.86,.46,.42,1.45,-13,1],
-      [.18,.49,.37,3.62,9,.95],
+      [.852,.46,.36,1.45,-13,1],
+      [.164,.49,.32,3.62,9,.95],
       [.85,.48,.37,5.25,-12,.98],
       [.83,.45,.32,6.32,7,.82],
     ];
@@ -761,9 +761,13 @@ if (typeof document.createElement === 'function') (() => {
       render(movieCanvas,carAngle);
       lastDraw=carAngle;paintedTheme=garage.dataset.world;
     }
-    const wing=i%2?1:-1;
-    const bx=clamp(displayX+wing*layout.vw*(layout.desktop?.19:.26)+cross*layout.vw*.11,layout.vw*.10,layout.vw*.91);
-    const by=clamp(displayY-layout.vh*.18+cross*layout.vh*.27,layout.vh*.16,layout.vh*.80);
+    // The beacon takes its own continuous route, never changing sides in a single frame.
+    const beaconRoute=layout.desktop
+      ? [[.57,.32],[.91,.24],[.26,.30],[.75,.25],[.91,.25]]
+      : [[.78,.57],[.81,.27],[.19,.27],[.78,.25],[.76,.25]];
+    const from=beaconRoute[i],to=beaconRoute[i+1];
+    const bx=clamp(layout.vw*mix(from[0],to[0],t)-introX*.46+cross*layout.vw*.077,layout.vw*.10,layout.vw*.91);
+    const by=clamp(layout.vh*mix(from[1],to[1],t)-introY*.72+cross*layout.vh*.085,layout.vh*.16,layout.vh*.80);
     beacon.style.transform='translate3d('+bx.toFixed(2)+'px,'+by.toFixed(2)+'px,0) translate(-50%,-50%) rotate('+(-tilt*1.65-yaw*31).toFixed(2)+'deg) scale('+(layout.desktop?.83-cross*.17:.56-cross*.12).toFixed(3)+')';
     beacon.style.opacity=(clamp(launch*1.45)*(heroPeeking?.76:.94)).toFixed(3);
     atmosphere.style.transform='translate3d('+displayX.toFixed(2)+'px,'+displayY.toFixed(2)+'px,0) translate(-50%,-50%)';

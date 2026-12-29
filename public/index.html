@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Nathan Nunes, software engineer. Reliable backends, data integrations, and internal tools. Explore a Kafka crash replay and engineering case studies.">
+<meta name="theme-color" content="#101210">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://nathan.tail7c3c5a.ts.net/">
+<link rel="canonical" href="https://nathan.tail7c3c5a.ts.net/">
+<meta property="og:title" content="Nathan Nunes | Software Engineer">
+<meta property="og:description" content="Reliable backends. Workflows people can see. Explore the Double-Charge Lab, research operations, and edge signal experiments.">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-qZDkwSiy6br/r77MbF5Ev2ZFjWxg5pBLuyU3FXUKjsM='; script-src 'sha256-eEhbNtbgk8Udu871MRzh/zOgXggCuW5bGHjrSyRfBqs='; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Nathan Nunes | Software Engineer</title>
+<style>
+:root{--bg:#101210;--panel:#171a16;--panel2:#1b1f1a;--line:#353d32;--ink:#f2f3e8;--muted:#b7bfb0;--quiet:#a3ad9f;--lime:#d7ff64;--red:#ffae91;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.55}
+a{color:inherit}
+button{font:inherit;color:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+button{cursor:pointer}
+button:disabled{cursor:default}
+.wrap{width:min(1220px,calc(100% - 92px));margin-inline:auto}
+.skip{position:absolute;left:1rem;top:1rem;transform:translateY(-180%);z-index:10;background:var(--lime);color:var(--bg);padding:.7rem}.skip:focus{transform:none}
+.top{position:sticky;top:0;z-index:5;background:#101210f2;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+.top .wrap{height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:740;text-decoration:none;white-space:nowrap}
+.mark{display:grid;place-items:center;width:36px;height:36px;background:var(--lime);color:#161a12;font:900 13px var(--mono);border-radius:4px}
+nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;color:var(--muted);font-size:.91rem;min-height:44px;display:flex;align-items:center}nav a:hover{color:var(--lime)}
+.mono,.eyebrow,.tag{font:650 .72rem/1.5 var(--mono);letter-spacing:.075em;text-transform:uppercase}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 83% 43%,#2a401f 0%,transparent 48%),linear-gradient(135deg,#101210,#121711)}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#b0db7011 1px,transparent 1px),linear-gradient(90deg,#b0db7011 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#0008 46%,#000)}
+.hero-layout{display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:46px;padding-block:84px 74px;min-height:660px}
+.eyebrow{color:var(--lime);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:8px;height:8px;background:var(--lime);border-radius:50%;box-shadow:0 0 13px #c7ff4860;flex:none}
+h1,h2,h3,p{margin:0}
+.hero h1{font-size:clamp(3.45rem,6.9vw,7.5rem);line-height:.91;letter-spacing:-.09em;margin:22px 0 26px;font-weight:850}
+.accent{color:var(--lime)}
+.intro{font-size:clamp(1.02rem,1.65vw,1.18rem);color:var(--muted);max-width:38ch}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{min-height:46px;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:9px 15px;text-decoration:none;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-weight:720;font-size:.9rem}
+.btn:hover{border-color:var(--lime);color:var(--lime)}
+.btn.primary{background:var(--lime);border-color:var(--lime);color:#121810}.btn.primary:hover{background:#eeffa9}
+.hero-note{color:var(--quiet);margin-top:20px}
+.diagram{position:relative;border:1px solid #4d6640;border-radius:14px;background:linear-gradient(165deg,#181f16,#111710);box-shadow:0 26px 65px #0006;overflow:hidden}
+.diagram-head{padding:15px 18px;display:flex;justify-content:space-between;gap:7px;color:var(--muted);border-bottom:1px solid var(--line);font-size:.67rem}
+.diagram-head b{color:var(--lime);font-weight:750}.orbit{display:block;width:100%;height:auto}
+.orbit .signal{stroke-dasharray:4 10;animation:flow 5s linear infinite}@keyframes flow{to{stroke-dashoffset:-56}}
+.orbit .ring{transform-origin:240px 154px;animation:pulse 5s ease-in-out infinite}@keyframes pulse{50%{opacity:.4}}
+.diag-foot{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);text-align:center}
+.diag-foot span{padding:11px 3px;color:var(--muted);font-size:.64rem}.diag-foot span+span{border-left:1px solid var(--line)}
+.strip{border-bottom:1px solid var(--line)}
+.strip .wrap{display:flex;gap:14px 24px;justify-content:space-between;flex-wrap:wrap;padding-block:16px;color:var(--quiet)}
+.strip strong{color:var(--ink)}
+.section{padding-block:75px;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px}
+.section h2{font-size:clamp(2.45rem,5.4vw,5rem);line-height:1;letter-spacing:-.071em;margin-top:7px}
+.section-head p{max-width:39ch;color:var(--muted)}
+.lab{border:1px solid var(--line);border-radius:14px;background:#151914;overflow:hidden}
+.lab-top{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:15px 22px}
+.lab-top span:last-child{color:var(--lime)}
+.lab-grid{display:grid;grid-template-columns:1.48fr 1fr}
+.lab-main{padding:24px;min-width:0}
+.lab-main h3{font-size:1.25rem;letter-spacing:-.035em;margin:7px 0 13px}
+.lab-copy{color:var(--muted);min-height:3.2em}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:19px 0 16px}
+.step{min-height:62px;border:1px solid var(--line);border-radius:7px;background:#1d241b;text-align:left;padding:8px;line-height:1.28;font-size:.81rem}
+.step span{display:block;color:var(--quiet);font:700 .71rem var(--mono);margin-bottom:6px}
+.step[aria-pressed=true]{border-color:var(--lime);background:#303f23}.step:hover{border-color:var(--lime)}
+.lab .actions{margin-top:0}.lab .actions .btn{min-height:44px}
+.ledger{background:#11160f;border-left:1px solid var(--line);padding:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:13px 0 11px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;background:var(--panel2)}
+.stat b{font-size:clamp(2.1rem,4.4vw,4.2rem);letter-spacing:-.06em;line-height:1;display:block;font-variant-numeric:tabular-nums;margin:5px 0 0}
+.stat .mono{font-size:.63rem;letter-spacing:.03em}
+.stat:first-child b{color:var(--red)}.stat:last-child b{color:var(--lime)}
+.ledger-text{font-size:.9rem;color:var(--muted)}
+.lab-foot{padding:13px 22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.lab-foot a,.text-link{color:var(--lime);font-weight:650;text-underline-offset:4px}
+.lab-foot span{color:var(--quiet);font-size:.84rem}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.case{display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.art{height:135px;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 120%,#354b26,#151a14 70%);overflow:hidden}.art svg{display:block;width:100%;height:100%}
+.case-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.tag{color:var(--lime)}.case h3{font-size:clamp(1.25rem,2vw,1.6rem);letter-spacing:-.045em;line-height:1.15;margin:8px 0}
+.case p{color:var(--muted);font-size:.96rem}
+.case .text-link{margin-top:auto;padding-top:15px;display:inline-block}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:11px;color:var(--muted);font-size:.9rem}
+summary{cursor:pointer;color:var(--ink);font-weight:650;min-height:32px}details p{padding-top:5px}
+.archive{margin-top:22px;padding:15px 18px;background:var(--panel);border:1px solid var(--line);border-radius:8px}.archive p+p{margin-top:9px}.toolkit{display:flex;flex-wrap:wrap;gap:8px;margin-top:17px}.toolkit span{border:1px solid var(--line);color:var(--muted);border-radius:100px;padding:5px 10px}
+.track{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.track li{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.track h3{font-size:1.2rem;letter-spacing:-.035em}
+.track .mono,.track p{color:var(--muted)}
+.contact{background:var(--lime);color:#172015}
+.contact .wrap{padding-block:55px}
+.contact .mono{color:#344226}.contact h2{font-size:clamp(2.75rem,6vw,6.5rem);line-height:.95;letter-spacing:-.08em;margin:9px 0 12px}
+.contact p{max-width:54ch}.contact .btn{background:#192415;color:#f3f6e9;border-color:#192415}.contact .btn:hover{background:#314126}
+.footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-block:17px;color:var(--muted)}
+@media(max-width:1020px){.wrap{width:calc(100% - 54px)}.hero-layout{gap:27px;min-height:560px;padding-block:60px}.hero h1{font-size:clamp(3.3rem,7.2vw,5.6rem)}}
+@media(max-width:760px){.wrap{width:calc(100% - 34px)}.top .wrap{height:60px}.hero-layout{grid-template-columns:1fr;padding-block:48px 32px;gap:26px}.hero h1{font-size:clamp(3.25rem,11.8vw,6rem);margin:18px 0 17px}.hero-note{margin-top:13px}.hero .actions{margin-top:19px}.diagram{max-width:540px}.section{padding-block:47px}.section-head{display:block;margin-bottom:18px}.section-head p{margin-top:8px}.lab-grid{grid-template-columns:1fr}.ledger{border-left:0;border-top:1px solid var(--line);padding:16px}.lab-main{padding:16px}.lab-top,.lab-foot{padding-inline:16px}.case-grid{grid-template-columns:1fr}.case-body{padding:17px}.case .art{height:122px}.track li{grid-template-columns:1fr;gap:7px}.contact .wrap{padding-block:41px}}
+@media(max-width:385px){.wrap{width:calc(100% - 26px)}.brand{font-size:.83rem;gap:6px}.mark{width:30px;height:30px}nav{gap:9px}nav a{font-size:.79rem}.hero h1{font-size:clamp(2.65rem,12vw,3.5rem)}.steps{grid-template-columns:repeat(2,1fr)}.lab-copy{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="top"><div class="wrap"><a class="brand" href="#top"><span class="mark" aria-hidden="true">NN</span>Nathan Nunes</a><nav aria-label="Main navigation"><a href="#lab">Lab</a><a href="#work">Work</a><a href="#contact">Contact</a></nav></div></header>
+<main id="main">
+<section class="hero" aria-labelledby="hero-title"><div class="wrap hero-layout">
+<div><div class="eyebrow">Software engineer · Nathan Nunes</div>
+<h1 id="hero-title">Build for<br><span class="accent">what breaks.</span></h1>
+<p class="intro">I build backend systems and internal tools. My favorite problems: messy integrations, hard-to-see bottlenecks, and the moment a retry becomes a duplicate.</p>
+<div class="actions"><a class="btn primary" href="#lab">Run the crash replay <span aria-hidden="true">↘</span></a><a class="btn" href="#work">See selected work</a></div>
+<p class="mono hero-note">U.S. based · Open to relocating to France</p></div>
+<div class="diagram" aria-label="Decorative system map showing data, services, and people">
+<div class="diagram-head mono"><span>Fig. 01 / Systems map</span><b>● Inspectable</b></div>
+<svg class="orbit" viewBox="0 0 480 305" aria-hidden="true">
+<defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".9" fill="#465a38"/></pattern><radialGradient id="glow"><stop stop-color="#537d30" stop-opacity=".5"/><stop offset="1" stop-color="#182017" stop-opacity="0"/></radialGradient></defs>
+<rect width="480" height="305" fill="url(#dots)"/><circle cx="240" cy="154" r="150" fill="url(#glow)"/>
+<g fill="none" stroke="#526947"><circle class="ring" cx="240" cy="154" r="121"/><circle cx="240" cy="154" r="95" stroke-dasharray="2 5"/><circle cx="240" cy="154" r="69"/><path d="M30 154h420M240 14v280M65 59l347 190M65 249L412 59" opacity=".55"/></g>
+<g fill="none" stroke="#d7ff64" stroke-width="1.6"><path class="signal" d="M84 214l61-39h42l53-21 82-45h64"/><path class="signal" d="M99 85h63l78 69 102 70h55"/></g>
+<circle cx="240" cy="154" r="44" fill="#202d1c" stroke="#d7ff64" stroke-width="2"/><path d="M219 160l11-12 10 7 16-19 9 6" fill="none" stroke="#d7ff64" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#d7ff64"><circle cx="84" cy="214" r="5"/><circle cx="99" cy="85" r="5"/><circle cx="386" cy="109" r="5"/><circle cx="397" cy="224" r="5"/></g>
+<g fill="#d4dec9" font-family="monospace" font-size="11" letter-spacing="1"><text x="34" y="74">01 / INGEST</text><text x="31" y="239">02 / COMMIT</text><text x="333" y="90">03 / RETRY</text><text x="329" y="249">04 / OBSERVE</text></g>
+</svg>
+<div class="diag-foot mono"><span>Data in</span><span>State changes</span><span>People act</span></div></div>
+</div></section>
+<div class="strip"><div class="wrap mono"><span><strong>01</strong> Distributed systems</span><span><strong>02</strong> Data integrations</span><span><strong>03</strong> Human-centered tools</span></div></div>
+
+<section id="lab" class="section wrap" aria-labelledby="lab-title">
+<div class="section-head"><div><div class="eyebrow">01 / Interactive case study</div><h2 id="lab-title">The Double-Charge Lab</h2></div><p>A payment event is delivered again after a worker crash. Step through the same failure with and without a duplicate guard.</p></div>
+<div class="lab">
+<div class="lab-top"><span class="mono">Event replay / payment 001</span><span class="mono">Verified scenario</span></div>
+<div class="lab-grid"><div class="lab-main"><span class="mono accent" id="stage-label">01 / Event received</span><h3 id="stage-title">One event enters the system.</h3><p class="lab-copy" id="stage-copy">Both workers receive the same synthetic payment event. Neither has written to the ledger yet.</p>
+<div class="steps" aria-label="Replay steps"><button class="step" type="button" data-step="0" aria-pressed="true"><span>01</span>Receive</button><button class="step" type="button" data-step="1" aria-pressed="false"><span>02</span>Commit</button><button class="step" type="button" data-step="2" aria-pressed="false"><span>03</span>Crash</button><button class="step" type="button" data-step="3" aria-pressed="false"><span>04</span>Replay</button></div>
+<div class="actions"><button id="play" type="button" class="btn primary">Play sequence <span aria-hidden="true">▶</span></button><button id="reset" type="button" class="btn">Reset</button></div>
+<noscript><p>Final Docker test result: two charges without deduplication; one with idempotency enabled.</p></noscript></div>
+<div class="ledger" aria-label="Charges on the ledger"><div class="mono">Ledger / recorded charges</div>
+<div class="stats"><div class="stat"><span class="mono">Without guard</span><b id="naive">0</b></div><div class="stat"><span class="mono">With guard</span><b id="safe">0</b></div></div>
+<p class="ledger-text" id="ledger-copy">No writes yet.</p><p id="live" role="status" class="skip"></p></div></div>
+<div class="lab-foot"><span>Browser-only replay of a real Docker integration test. No live payments or server jobs.</span><a href="https://github.com/nathannunes/double-charge-lab/actions/runs/52552304746">View passing test ↗</a></div>
+</div></section>
+<section id="work" class="section wrap" aria-labelledby="work-title">
+<div class="section-head"><div><div class="eyebrow">02 / Selected work</div><h2 id="work-title">Proof, not a stack list.</h2></div><p>Three projects that show how I approach reliability, business workflows, and imperfect data.</p></div>
+<div class="case-grid">
+<article class="case"><div class="art"><svg aria-hidden="true" viewBox="0 0 320 135"><g fill="none" stroke="#648055"><path d="M25 82h272M25 46h272M25 111h272"/><circle cx="62" cy="82" r="22"/><circle cx="160" cy="82" r="22"/><circle cx="258" cy="82" r="22"/></g><path d="M62 82h50l19-34 19 34h15l15-22 15 22h63" fill="none" stroke="#d7ff64" stroke-width="2.3"/><g fill="#d7ff64"><circle cx="62" cy="82" r="4"/><circle cx="160" cy="82" r="4"/><circle cx="258" cy="82" r="4"/></g></svg></div><div class="case-body"><div class="tag">01 / Java · Kafka · PostgreSQL</div><h3>Double-Charge Lab</h3><p>Reproduce a worker crash between a database commit and a Kafka acknowledgment. Verify that replay adds one extra charge without a guard and none with it.</p><details><summary>Read the design decision</summary><p>A unique event ID and the charge are written in one transaction. A restarted worker can retry safely after the first commit.</p></details><a class="text-link" href="https://github.com/nathannunes/double-charge-lab">Open the repository ↗</a></div></article>
+<article class="case"><div class="art"><svg aria-hidden="true" viewBox="0 0 320 135"><g fill="none" stroke="#648055"><rect x="39" y="30" width="242" height="79" rx="7"/><path d="M52 48h216M105 50v50M188 50v50"/></g><g fill="#d7ff64"><rect x="57" y="63" width="29" height="5" rx="2"/><rect x="57" y="76" width="36" height="5" rx="2"/><rect x="120" y="63" width="53" height="5" rx="2"/><rect x="120" y="76" width="37" height="5" rx="2"/><rect x="202" y="63" width="48" height="5" rx="2"/><rect x="202" y="76" width="26" height="5" rx="2"/></g></svg></div><div class="case-body"><div class="tag">02 / Clemson · Internal tools</div><h3>Make bottlenecks visible</h3><p>Built three research-review widgets that separate processing stages, show reviewer workload, and give staff a direct route to pending work.</p><details><summary>Read the design decision</summary><p>One total turnaround number hides where the wait happened. Give staff separate views of elapsed time, assignment counts, and actionable records.</p></details><a class="text-link" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798556550182/single-media-viewer/">Read the public case study ↗</a></div></article>
+<article class="case"><div class="art"><svg aria-hidden="true" viewBox="0 0 320 135"><g fill="none" stroke="#648055"><path d="M25 40h270M25 72h270M25 104h270"/></g><path d="M24 92q15 0 19-18l7-21 7 34 10-7q17-35 27-21t19 17q14 3 20 18t20 0l10-38 10 28q9 9 16-8t18-18q13 0 20 18t20 9l9-28 8 22q18 9 31-17" fill="none" stroke="#d7ff64" stroke-width="2.4"/></svg></div><div class="case-body"><div class="tag">03 / Arduino · Signal processing</div><h3>BioEdge</h3><p>An Arduino and Python experiment exploring respiration estimation from optical pulse signals. The public repo distinguishes synthetic examples from measured data.</p><details><summary>Read the design decision</summary><p>Synthetic signals let you check whether an estimator follows the intended breathing rhythm or locks on to stronger interference. They aren’t a clinical validation.</p></details><a class="text-link" href="https://github.com/nathannunes/BioEdge">Explore the prototype ↗</a></div></article>
+</div><details class="archive"><summary>More work from my original portfolio</summary><p><strong>Pocket Ledger:</strong> A bill-splitting application using React, Spring Boot, PostgreSQL and Cassandra.</p><p><strong>MyOverlap:</strong> Designed shareable pages and polling features.</p><p><strong>Clemson Graduate Student Government:</strong> Developed and maintained the website with PHP and JavaScript.</p></details></section>
+<section class="section wrap" aria-labelledby="exp"><div class="section-head"><div><div class="eyebrow">03 / Experience</div><h2 id="exp">Where I’ve done it.</h2></div><p>From telecom billing to research operations, my work has centered on what moves between systems and what people need to see.</p></div>
+<ul class="track"><li><div><h3>Clemson University</h3><span class="mono">Application Developer II · Research Administration</span></div><p>Build workflow features, reports and tools for research administration. Contributed to a Python-based integration between Workday and Oracle and explore agentic AI and RAG for internal workflows.</p></li>
+<li><div><h3>Amdocs</h3><span class="mono">Software Developer · Telecom</span></div><p>Worked on Java and Spring services for Kafka-backed billing workflows and contributed to React and TypeScript interfaces.</p></li>
+<li><div><h3>National Stock Exchange IT</h3><span class="mono">Associate Systems Analyst</span></div><p>Supported Linux production environments and worked within formal change controls.</p></li>
+<li><div><h3>Clemson University</h3><span class="mono">M.S. Computer Science</span></div><p>Focused on networking and security, and human-computer interaction.</p></li></ul><div class="toolkit mono" aria-label="Selected technologies"><span>Java / Spring</span><span>Kafka</span><span>Python</span><span>SQL</span><span>React / TypeScript</span><span>Linux</span><span>Docker</span></div></section>
+<section id="contact" class="contact" aria-labelledby="contact-title"><div class="wrap"><div class="mono">04 / Contact</div><h2 id="contact-title">Let’s talk systems.</h2><p>I’m open to backend, integrations, and technical solutions roles, especially with English-speaking teams in France.</p><div class="actions"><a class="btn" href="https://www.linkedin.com/in/nathan-o-nunes/">Connect on LinkedIn ↗</a><a class="btn" href="https://github.com/nathannunes">Browse GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798554828824/single-media-viewer/">View résumé ↗</a></div></div></section>
+</main><footer class="footer"><div class="wrap mono"><span>Nathan Nunes / Engineering portfolio</span><a href="#top">Back to top ↑</a></div></footer>
+<script>
+'use strict';
+const byId = (id) => document.getElementById(id);
+const frames = [
+ ['Event received','One event enters the system.','Both workers receive the same synthetic payment event. Neither has written to the ledger yet.',0,0,'No writes yet.'],
+ ['Database committed','Both workers record one charge.','The guarded worker also records the unique event ID in the same database transaction. Kafka has not recorded progress yet.',1,1,'Same result so far. Different recovery behavior.'],
+ ['Worker crashed','The process exits before acknowledgment.','The database commit survives, but the Kafka offset was not committed. A replacement worker will get the same event.',1,1,'The original writes are still on the ledger.'],
+ ['Event replayed','Same event. Different results.','The naive worker inserts another charge. The guarded worker finds the event ID already recorded and skips the duplicate write.',2,1,'One event should affect the ledger only once.']
+];
+const steps = Array.from(document.querySelectorAll('[data-step]'));
+const play = byId('play');
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let timer = null;
+let index = 0;
+function show(next, announce = true) {
+ index = next;
+ const [label,title,copy,naive,safe,note] = frames[next];
+ byId('stage-label').textContent = '0' + (next + 1) + ' / ' + label;
+ byId('stage-title').textContent = title;
+ byId('stage-copy').textContent = copy;
+ byId('naive').textContent = naive;
+ byId('safe').textContent = safe;
+ byId('ledger-copy').textContent = note;
+ steps.forEach((step,i) => step.setAttribute('aria-pressed', String(i === next)));
+ if (announce) byId('live').textContent = title + ' Without guard: ' + naive + '. With guard: ' + safe + '.';
+}
+function stop() {
+ if (timer !== null) clearInterval(timer);
+ timer = null;
+ play.textContent = 'Play sequence ▶';
+}
+steps.forEach((button) => button.addEventListener('click', () => { stop(); show(Number(button.dataset.step)); }));
+byId('reset').addEventListener('click', () => { stop(); show(0); });
+play.addEventListener('click', () => {
+ if (timer !== null) { stop(); return; }
+ if (motion.matches) { show(3); return; }
+ show(0, false);
+ play.textContent = 'Pause sequence';
+ timer = setInterval(() => {
+   show(index + 1, index === 2);
+   if (index === 3) stop();
+ }, 950);
+});
+</script>
+</body>
+</html>

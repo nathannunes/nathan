@@ -1,2 +1,39 @@
-# nathan
-Engineering portfolio: reliability demos, systems case studies, and a self-hosted Tailscale deployment.
+# nathan | Engineering portfolio
+
+A standalone static portfolio. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. The browser does not need a package manager, analytics, fonts, or CDN.
+
+## Preview
+
+Open `public/index.html` in any modern browser, or run `python3 -m http.server 9097 --bind 127.0.0.1 --directory public` from this folder and open http://127.0.0.1:9097/.
+
+## Host on your Ubuntu server with Tailscale
+
+Clone the repository on your Ubuntu/CasaOS server:
+
+```sh
+git clone https://github.com/nathannunes/nathan.git
+cd nathan
+sh portfolio.sh start
+```
+
+Open the login URL if Tailscale prompts. Use the same tailnet as your other sites. This provisions a separate userspace node, `nathan`, and does not use host networking, publish Docker host ports, or edit the wedding/lab nodes. Only the read-only `public` directory is mounted, and the sole Funnel target is `index.html`.
+
+- **Private preview (tailnet members permitted by your policy):** `sh portfolio.sh private`
+- **Public recruiter link (no viewer account needed):** `sh portfolio.sh public`
+- **Check what is configured:** `sh portfolio.sh status`
+- **Remove the public route:** `sh portfolio.sh unpublish`
+- **Take the container offline:** `sh portfolio.sh stop`
+
+The public command checks that the node is named `nathan.tail7c3c5a.ts.net` before it publishes. Open [the portfolio](https://nathan.tail7c3c5a.ts.net/) after Funnel reports that URL. If Tailscale assigns a suffix such as `nathan-1`, resolve the duplicate name in the Tailscale admin console instead of publishing under the wrong hostname. If Funnel is not enabled for this node, follow Tailscale's approval prompt or contact your tailnet administrator. For public verification, test over cellular with Tailscale off. The public URL may take several minutes to resolve. Serve and Funnel cannot both own HTTPS port 443 on this node; the most recent choice controls that port. The public setup is independent of the live Double-Charge Lab.
+
+## Updating
+
+From this checkout, use `git pull --ff-only` to deploy newly committed site changes. Content, CSS, art, and replay are in `public/index.html`. After editing CSS or JavaScript, run `python3 repin.py` to refresh the browser security hashes. The site is bind-mounted, so content changes don't require a container rebuild. Don't move the project directory while the container is bound to it.
+
+Design references: the [r/webdev portfolio thread](https://www.reddit.com/r/webdev/comments/1g46qod/favourite_dev_portfolios/), [Brittany Chiang](https://brittanychiang.com/) for scannable work and experience, and [Bruno Simon](https://bruno-simon.com/) for making the portfolio itself interactive. The design and replay here are independently implemented.
+
+Tailscale sources: [Docker parameters](https://tailscale.com/docs/features/containers/docker/docker-params), [Serve](https://tailscale.com/docs/reference/tailscale-cli/serve), and [Funnel](https://tailscale.com/docs/reference/tailscale-cli/funnel).
+
+## Verification
+
+Run `node test_replay.mjs` to validate all four steps, ledger counts, playback and reset, reduced motion behavior, accessibility state, internal anchors, and CSP hashes. Run `sh -n portfolio.sh` for syntax and `sh tests/funnel.sh` for a mocked check of publish, unpublish, and hostname collisions. The optional `python3 test_portfolio.py` checks the site in Chromium at four viewport widths; install Playwright and its Chromium distribution first (`python -m playwright install chromium`). GitHub Actions runs the logic and browser checks; no workflow deploys or publishes the home server.

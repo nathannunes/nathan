@@ -108,5 +108,64 @@ with sync_playwright() as p:
     assert car.evaluate("el => el.toDataURL()") != before
     page.get_by_role("button",name="Play sequence").wait_for()
     page.close()
+    # Verify the sequence itself, not just hero layout or the manual Spin control.
+    for width,height in [(390,844),(1440,900)]:
+        page=chromium.new_page(viewport={"width":width,"height":height}, reduced_motion="no-preference", has_touch=width<400, is_mobile=width<400)
+        errors=[]
+        page.on("pageerror",lambda error: errors.append(str(error)))
+        page.goto(url)
+        scene=page.locator("#flight-scene")
+        car=page.locator("#flight-car")
+        drone=page.locator("#flight-beacon")
+        expect(scene).to_have_attribute("data-entry","approach",timeout=2200)
+        start_car=car.get_attribute("style")
+        expect(scene).to_have_attribute("data-entry","docked",timeout=3000)
+        home_car=car.get_attribute("style")
+        home_drone=drone.get_attribute("style")
+        assert home_car!=start_car
+        assert scene.evaluate("el => getComputedStyle(el).position")=="fixed"
+        assert scene.evaluate("el => getComputedStyle(el).pointerEvents")=="none"
+        assert page.locator("#flight-model").evaluate("""el => {
+           const p=el.getContext('2d').getImageData(0,0,el.width,el.height).data;
+           let red=0;
+           for(let i=0;i<p.length;i+=4)if(p[i]>110&&p[i]>p[i+1]*1.8&&p[i+3]>220)red++;
+           return red>1000;
+        }""")
+        page.screenshot(path=str(preview/f"sequence-home-{width}.png"))
+        def jump(chapter):
+            page.evaluate("""id => {
+                const section=document.getElementById(id);
+                const vh=innerHeight,w=document.documentElement.clientWidth;
+                const dock=section.querySelector('.flight-dock');
+                const dest=w>=1100?section.offsetTop+Math.min(section.offsetHeight*.37,350)-vh*.46:
+                    dock.getBoundingClientRect().top+scrollY+dock.offsetHeight*.5-vh*.38;
+                window.scrollTo({top:dest,behavior:'instant'});
+            }""",chapter)
+        jump("lab")
+        expect(scene).to_have_attribute("data-chapter","1",timeout=3500)
+        assert car.get_attribute("style")!=home_car
+        assert drone.get_attribute("style")!=home_drone
+        lab_car=car.get_attribute("style")
+        lab_drone=drone.get_attribute("style")
+        page.screenshot(path=str(preview/f"sequence-lab-{width}.png"))
+        jump("work")
+        expect(scene).to_have_attribute("data-chapter","2",timeout=3500)
+        assert car.get_attribute("style")!=lab_car
+        assert drone.get_attribute("style")!=lab_drone
+        page.screenshot(path=str(preview/f"sequence-work-{width}.png"))
+        page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
+        expect(scene).to_have_attribute("data-chapter","0",timeout=3500)
+        expect(car).to_have_attribute("style",home_car,timeout=3500)
+        motion=page.get_by_role("button",name="Scroll animation")
+        motion.click()
+        expect(scene).to_be_hidden()
+        expect(motion).to_have_attribute("aria-pressed","false")
+        motion.click()
+        expect(scene).to_be_visible()
+        page.emulate_media(reduced_motion="reduce")
+        expect(scene).to_be_hidden()
+        expect(motion).to_be_hidden()
+        assert not errors, errors
+        page.close()
     chromium.close()
 print("PASS: Chromium 320/390/768/1440/2048 px; three garage scenes, canvas rendering, keyboard/drag rotation, replay, case studies, loaded local engraving font, full-bleed background, and no external requests.")

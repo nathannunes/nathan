@@ -1,6 +1,6 @@
 # nathan | Engineering portfolio
 
-**Nightshift Garage** is a standalone static portfolio with three selectable scenes: a Formula 1 pit wall and an original Ferrari-red open-wheel model, Fullmetal Alchemist’s Equivalent Exchange, and Tokyo Revengers’ twelve-year leap. Rotate the car with a mouse, touch drag or accessible arrow buttons. Spin is opt-in. The references are fan tributes; the illustrations and car mesh are made for this site, not official assets. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. The browser does not need a package manager, analytics, fonts, or CDN.
+**Nightshift Garage** is a standalone static portfolio with a floating full-bleed hero and three selectable scenes (Tokyo is the default): a Formula 1 pit wall and an original Ferrari-red open-wheel model, Fullmetal Alchemist’s Equivalent Exchange, and Tokyo Revengers’ twelve-year leap. Rotate the car with a mouse, touch drag or accessible arrow buttons. Spin is opt-in. The references are fan tributes; the illustrations and car mesh are made for this site, not official assets. The Double-Charge Lab replay runs in the browser and does not call the live demo, Kafka, or a database. An engraved-style Bodoni Moda subset is embedded under the SIL Open Font License (see FONT-LICENSE.txt). No font CDN, analytics, or package manager is needed when loading the site.
 
 ## Preview
 

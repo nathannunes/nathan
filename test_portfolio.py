@@ -1,7 +1,7 @@
 """Browser regression: python3 test_portfolio.py (Playwright and Chromium required)."""
 from pathlib import Path
 import os
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 root = Path(__file__).resolve().parent
 preview = Path(os.environ.get("PREVIEW_DIR", str(root / "previews")))
@@ -39,7 +39,8 @@ with sync_playwright() as p:
     page=chromium.new_page(reduced_motion="no-preference")
     page.goto(url)
     page.get_by_role("button",name="Play sequence").click()
-    page.wait_for_function("document.querySelector('#naive').textContent === '2' && document.querySelector('#safe').textContent === '1'")
+    expect(page.locator('#naive')).to_have_text('2')
+    expect(page.locator('#safe')).to_have_text('1')
     page.get_by_role("button",name="Play sequence").wait_for()
     page.close()
     chromium.close()

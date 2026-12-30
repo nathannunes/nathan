@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#141414">
+<meta name="description" content="Walk Nathan Nunes’s F1-inspired pit lane. Five engineering projects, from Kafka replay to biomedical data quality.">
+<title>Pit Lane / Projects — Nathan Nunes</title>
+<style>
+:root{color-scheme:dark;--ink:#141414;--paper:#f8f1df;--muted:#c0b9a9;--red:#ff573b;--line:#48443c;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--limit:1400px;--nav:67px}
+*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:system-ui,sans-serif}
+a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.frame{width:min(var(--limit),calc(100% - 7vw));margin-inline:auto}
+.mono,.kicker,.bay-no,.tags,.hud,.pitnav,.track-line,.button{font-family:var(--mono);text-transform:uppercase;letter-spacing:.095em;font-size:.76rem;font-weight:700}
+.skip{position:fixed;top:0;left:1rem;z-index:6;transform:translateY(-150%);background:var(--paper);color:var(--ink);padding:.9rem}.skip:focus{transform:none}
+.top{border-bottom:1px solid var(--line)}.top .frame{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:1rem}.top a{text-decoration:none}.top a:hover{text-decoration:underline}.brand{display:flex;align-items:center;gap:.6rem;font-weight:760}.crest{display:grid;place-items:center;width:31px;height:31px;background:var(--red);color:#17120e;font-family:var(--mono);font-size:.75rem;font-weight:900;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+.hero{padding:clamp(2.7rem,7vw,6rem) 0 clamp(2.1rem,4vw,3.6rem);background:radial-gradient(ellipse at 85% 110%,#461f18,transparent 59%);border-bottom:1px solid var(--line)}
+.hero-inner{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(16rem,.7fr);align-items:end;gap:clamp(1rem,5vw,4rem)}
+.kicker{color:#ff967d}.hero h1{font-size:clamp(3.85rem,12vw,11rem);letter-spacing:-.09em;line-height:.78;margin:.2em 0 .09em;font-weight:950;text-transform:uppercase}.hero h1 span{color:var(--red)}
+.hero p{margin:.65rem 0 .5rem;color:#e6dbc7;font-size:clamp(1rem,1.7vw,1.3rem);line-height:1.5;max-width:35ch}.track-line{color:var(--muted);display:flex;align-items:center;gap:.65rem}.track-line::before{content:"";width:25px;height:8px;background:repeating-linear-gradient(115deg,var(--red) 0 5px,transparent 5px 8px)}
+.pitnav{position:sticky;top:0;z-index:4;background:#201e1b;border-bottom:1px solid var(--line)}.pitnav ol{list-style:none;padding:0;margin-block:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.pitnav a{display:flex;align-items:center;justify-content:center;gap:.55em;min-height:var(--nav);padding:.3rem;text-decoration:none;border-inline-start:1px solid var(--line);color:#e9dfcd}.pitnav li:last-child a{border-inline-end:1px solid var(--line)}.pitnav a:hover{background:#353029}.pitnav a[aria-current=location]{background:var(--red);color:#17120e}.pitnav b{font-size:1rem}
+.lane{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(1.4rem,4vw,4.2rem);align-items:start}.stage{position:sticky;top:calc(var(--nav) + 24px);margin:24px 0 0;border:1px solid #625747;background:#1d1c1a;align-self:start;box-shadow:0 20px 50px #0006}
+.hud{min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 clamp(.5rem,2vw,1rem);color:#e8dfcd}.lamp{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff684d;box-shadow:0 0 12px #ff684d;margin-right:.45rem}.scene{display:block;width:100%;height:auto;aspect-ratio:800/550;background:#25221d}.scenery{transform:translate(var(--pan,0px),var(--lift,0px));transform-origin:50% 50%}.spot{opacity:.3;transition:opacity .24s}.stage[data-bay="1"] .spot-1,.stage[data-bay="2"] .spot-2,.stage[data-bay="3"] .spot-3,.stage[data-bay="4"] .spot-4,.stage[data-bay="5"] .spot-5{opacity:1}.meter{height:4px;background:#504338}.meter i{display:block;height:100%;background:var(--red);width:100%;transform:scaleX(var(--progress,.05));transform-origin:left}
+.bay{min-height:clamp(430px,76svh,800px);display:flex;justify-content:center;flex-direction:column;padding:2rem 0;border-bottom:1px solid var(--line);scroll-margin-top:calc(var(--nav) + 6px);position:relative}.bay:last-child{border-bottom:0}
+.bay-no{color:#ff967d;display:flex;align-items:center;justify-content:space-between;gap:.7rem}.bay-no::after{content:"";flex:1;height:1px;background:var(--line)}.bay h2{margin:.27em 0 .19em;line-height:.94;font-size:clamp(2.4rem,5.7vw,5.7rem);letter-spacing:-.072em;text-wrap:balance;font-weight:900}.bay p{color:#dfd5c2;line-height:1.6;max-width:45ch;margin:.35rem 0 .65rem}.tags{color:#c8baa4;margin-bottom:1rem}.bay .proof{padding:.65rem .8rem;border-left:3px solid var(--red);background:#24211e;color:var(--paper)}.links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}.button{text-decoration:none;border:1px solid #736657;padding:.8rem .85rem;min-height:44px;display:inline-flex;align-items:center;gap:.3rem}.button:first-child{background:var(--paper);color:#17120e;border-color:var(--paper)}.button:hover{background:#ff957e;color:#17120e;border-color:#ff957e}.bay-art{display:none}.finish{border-top:1px solid var(--line);padding:clamp(2rem,8vw,6rem) 0;background:linear-gradient(110deg,#38201a,#161615 65%)}.finish h2{margin:.2em 0 .4em;font-size:clamp(2.6rem,8vw,7rem);letter-spacing:-.075em;line-height:.9}
+@media(max-width:960px) and (min-width:761px){.pitnav .nav-label{display:none}.hud{font-size:.64rem}}
+@media(max-width:760px){:root{--nav:51px}.frame{width:calc(100% - 28px)}.hero-inner,.lane{display:block}.hero h1{font-size:clamp(3.5rem,15vw,7rem)}.hero p{margin-block:1rem .65rem}.pitnav ol{width:100%}.pitnav .nav-label{display:none}.stage{display:none}.bay{min-height:0;padding:1.45rem 0 1.7rem}.bay h2{font-size:clamp(2.3rem,10vw,4.2rem)}.bay-art{display:block;height:auto;width:100%;max-height:210px;aspect-ratio:400/175;margin:.7rem 0 .1rem;border:1px solid #625747;background:#22201c}.links{gap:.45rem}.button{font-size:.7rem;padding:.66rem}.hero .kicker{font-size:.7rem}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:reduce){.spot{transition:none}}
+
+.stage{--team:#ff7054}
+.camera{display:none}
+.stage[data-shot="0"] .shot-garage,.stage[data-shot="1"] .shot-engineer,.stage[data-shot="2"] .shot-driver,.stage[data-shot="3"] .shot-principal{display:inline}
+.shot-art{transform:translateY(var(--bob,0px));transform-origin:50% 52%}
+.camera-screen{fill:#181817;stroke:var(--team);stroke-width:3}
+.screen-light{fill:var(--team)}
+.screen-type{fill:#fff1d8;font-family:monospace;font-weight:800}
+.shot-name{color:var(--team)}
+.shot-meta{font-size:.69rem}
+.shot-label{display:flex;align-items:center;gap:.6rem;color:#ff9b81}
+.shot-label::before{content:"";display:inline-block;width:17px;height:7px;background:currentColor;transform:skewX(-21deg)}
+.bay{display:block;padding:0;min-height:0}
+.beat{min-height:clamp(345px,60svh,680px);display:flex;flex-direction:column;justify-content:center;padding:1.6rem 0;scroll-margin-top:calc(var(--nav) + 10px)}
+.beat>.beat-heading{margin:.38em 0 .16em;font-size:clamp(1.9rem,4vw,3.65rem);letter-spacing:-.055em;line-height:1;max-width:14ch}
+.beat + .beat{border-top:1px dashed #39342e}
+.stage .scene{max-height:calc(100svh - var(--nav) - 135px)}
+@media(max-width:760px){
+.stage{display:none}
+.js .stage{display:block;top:var(--nav);z-index:3;margin:0 -14px;border-inline:0;box-shadow:0 12px 28px #0008}
+.stage .scene{width:100%;height:clamp(132px,26svh,220px);max-height:none;aspect-ratio:auto}
+.stage .hud{min-height:35px}.stage .hud:last-of-type{display:none}.shot-meta{font-size:.62rem}
+.js .bay{scroll-margin-top:calc(var(--nav) + clamp(132px,26svh,220px) + 46px)}
+.beat{min-height:225px;padding:1.2rem 0}.beat:first-child{min-height:285px}
+.js .bay-art{display:none}
+}
+@media(max-height:460px) and (orientation:landscape){.stage .scene{max-height:49svh}}
+@media(prefers-reduced-motion:reduce){.shot-art{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#bays">Skip to projects</a>
+<header class="top"><div class="frame"><a class="brand" href="/"><span class="crest" aria-hidden="true">NN</span>Nathan Nunes</a><a class="mono" href="/">← Home</a></div></header>
+<main>
+<section class="hero" aria-labelledby="title"><div class="hero-inner frame"><div><div class="kicker">Portfolio / Engineering garage</div><h1 id="title">Pit <span>Lane</span></h1></div><div><p>Five projects about what breaks, what the data hides, and how to make it visible.</p><div class="track-line">Scroll the lane · 5 teams · 4 shots each</div></div></div></section>
+<nav class="pitnav" aria-label="Jump to a project"><ol class="frame">
+<li><a href="#double-charge" aria-label="01, Double-Charge Lab" aria-current="location"><b>01</b><span class="nav-label">Replay</span></a></li>
+<li><a href="#rule-replay" aria-label="02, Rule Replay Lab"><b>02</b><span class="nav-label">Rule replay</span></a></li>
+<li><a href="#cohort" aria-label="03, Cohort Sentinel"><b>03</b><span class="nav-label">Cohort audit</span></a></li>
+<li><a href="#bottlenecks" aria-label="04, Research review widgets"><b>04</b><span class="nav-label">Pit wall</span></a></li>
+<li><a href="#bioedge" aria-label="05, BioEdge"><b>05</b><span class="nav-label">Signal bench</span></a></li>
+</ol></nav>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="metal" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#605649"/><stop offset=".45" stop-color="#292620"/><stop offset="1" stop-color="#181713"/></linearGradient>
+<linearGradient id="body" x2="1" y2="1"><stop stop-color="#ff9371"/><stop offset=".45" stop-color="#f04029"/><stop offset="1" stop-color="#851f17"/></linearGradient>
+<pattern id="ribs" width="12" height="7" patternUnits="userSpaceOnUse"><path d="M0 6h12" stroke="#a08f75" stroke-opacity=".26"/></pattern>
+<pattern id="checks" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#1c1916"/><path d="M0 0h10v10H0zm10 10h10v10H10z" fill="#dac6a1"/></pattern>
+<symbol id="tire" viewBox="0 0 65 72"><rect x="2" y="2" width="61" height="68" rx="13" fill="#11100f" stroke="#514941" stroke-width="3"/><path d="M14 7v58m37-58v58" stroke="#332f2b" stroke-width="2"/><path d="M8 24v16" stroke="#efb95c" stroke-width="3"/></symbol>
+<symbol id="car" viewBox="0 0 330 235"><ellipse cx="166" cy="198" rx="155" ry="30" fill="#090909" opacity=".65"/><path d="M86 162 31 180m213-18 55 18M129 46 70 51m131-5 59 5" stroke="#1b1917" stroke-width="15"/><use href="#tire" x="45" y="13" width="51" height="56"/><use href="#tire" x="234" y="13" width="51" height="56"/><use href="#tire" x="19" y="137" width="70" height="77"/><use href="#tire" x="241" y="137" width="70" height="77"/><path d="m82 172 18-64 30-22 12-49 22-28 24 28 13 49 30 22 17 64-36 15-15-10-9 36h-46l-9-35-17 9z" fill="url(#body)" stroke="#ff8b6d" stroke-width="2"/><path d="m142 114 23-18 23 18-5 40-18 11-17-11z" fill="#191713" stroke="#ff9777" stroke-width="2"/><path d="M165 102v40m-17-4 17 10 18-10" stroke="#cab5a1" stroke-width="3"/><path d="M98 16h134l-8 13H107zM77 188h176l24 22-8 10H61l-8-10z" fill="#ed472e" stroke="#ff976d" stroke-width="2"/><path d="M69 206h193" stroke="#2b2320" stroke-width="5"/><text x="165" y="76" fill="#fff0d7" text-anchor="middle" font-size="22" font-weight="900" font-family="monospace">05</text></symbol>
+<symbol id="motif-1" viewBox="0 0 400 175"><path d="M0 133h400" stroke="#746650"/><use href="#car" x="86" y="9" width="229" height="160"/><path d="M20 127h47m266 0h47" stroke="#f5b76d" stroke-width="3" stroke-dasharray="6 4"/></symbol>
+<symbol id="motif-2" viewBox="0 0 400 175"><g fill="url(#metal)" stroke="#e29c66" stroke-width="2"><rect x="53" y="34" width="132" height="82" rx="5"/><rect x="215" y="34" width="132" height="82" rx="5"/></g><g fill="none" stroke="#ffc980" stroke-width="2"><path d="M66 91h25l13-28 19 22h45m62 0h30l13-12 17 12h40M119 116v22m163-22v22M90 139h57m106 0h57"/><path d="M185 76h30" stroke-dasharray="3 4"/></g></symbol>
+<symbol id="motif-3" viewBox="0 0 400 175"><rect x="88" y="41" width="222" height="96" rx="8" fill="url(#metal)" stroke="#e29c66" stroke-width="2"/><path d="M88 92h222M177 42V14h46v28M102 127h195" fill="none" stroke="#e29c66" stroke-width="2"/><path d="M126 62h147m-147 15h147m-147 33h147" stroke="#fa6447" stroke-width="4" stroke-dasharray="17 5"/></symbol>
+<symbol id="motif-4" viewBox="0 0 400 175"><path d="M53 37h294v92H53z" fill="#131411" stroke="#e29c66" stroke-width="2"/><path d="M153 37v92m93-92v92M53 58h294" stroke="#6b6251"/><path d="M69 82h67m-67 19h43m55-19h51m-51 19h65m28-19h61m-61 19h38" stroke="#fbb56b" stroke-width="5"/><path d="M97 129 88 153m215-24 9 24" stroke="#746450" stroke-width="7"/></symbol>
+<symbol id="motif-5" viewBox="0 0 400 175"><path d="M54 35h292v100H54z" fill="#131411" stroke="#e29c66" stroke-width="2"/><path d="M80 46v74m30-74v74m30-74v74m30-74v74m30-74v74m30-74v74m30-74v74m30-74v74M70 65h250M70 92h250M70 118h250" stroke="#393730"/><path d="M69 99h35l18-42 11 33 12 9h42l18-42 11 33 12 9h42l18-42 11 33 20 9" fill="none" stroke="#ffbc72" stroke-width="3"/><path d="M98 136v16m204-16v16" stroke="#746450" stroke-width="7"/></symbol>
+<symbol id="garage" viewBox="0 0 240 450"><path d="M1 1h238v305H1z" fill="#302a23" stroke="#695a45" stroke-width="2"/><path d="M8 93h224v213H8z" fill="#181714" stroke="#8e7c61" stroke-width="3"/><path d="M8 94h224v58H8z" fill="url(#ribs)"/><path d="M23 305 71 228h98l48 77z" fill="#5a4b39" opacity=".45"/><path d="M3 305h232v13H3z" fill="#cdb798"/><path d="M9 319h222v104H9z" fill="#34302a"/><path d="m28 321-12 91m196-91 12 91m-205-16h204" fill="none" stroke="#bf9a62" stroke-width="2"/><path d="M23 157h194" stroke="#ffb784" stroke-width="4"/><path d="M22 163h196l-35 115H36z" fill="#f1a877" opacity=".09"/></symbol>
+</defs></svg>
+<div class="lane frame" id="bays">
+<figure class="stage" data-bay="1" data-shot="0" aria-hidden="true"><figcaption class="hud"><span><i class="lamp"></i><span id="station">Team 01 / Double-Charge</span></span><span id="lap">01 / 04</span></figcaption>
+<svg class="scene" viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="550" fill="#25211c"/><path d="M0 430h800v120H0z" fill="#33302b"/>
+<g class="camera shot-garage"><g class="scenery">
+<path d="M-450 20h1750v60H-450z" fill="url(#metal)"/><path d="M-450 76h1750" stroke="#f15339" stroke-width="6"/>
+<path d="M-450 426h1750v76H-450z" fill="#38342e"/><path d="M-450 464h1750" stroke="#e9d6b1" stroke-width="3" stroke-dasharray="32 24"/>
+<g class="spot spot-1" transform="translate(294 77)"><use href="#garage" width="240" height="450"/><text x="15" y="47" fill="#ffd5a8" font-family="monospace" font-size="23" font-weight="bold">01  REPLAY</text><use href="#motif-1" x="-25" y="146" width="290" height="138"/></g>
+<g class="spot spot-2" transform="translate(544 77)"><use href="#garage" width="240" height="450"/><text x="15" y="47" fill="#ffd5a8" font-family="monospace" font-size="23" font-weight="bold">02  RULES</text><use href="#motif-2" x="-20" y="143" width="280" height="139"/></g>
+<g class="spot spot-3" transform="translate(794 77)"><use href="#garage" width="240" height="450"/><text x="15" y="47" fill="#ffd5a8" font-family="monospace" font-size="23" font-weight="bold">03  AUDIT</text><use href="#motif-3" x="-23" y="142" width="286" height="142"/></g>
+<g class="spot spot-4" transform="translate(1044 77)"><use href="#garage" width="240" height="450"/><text x="15" y="47" fill="#ffd5a8" font-family="monospace" font-size="23" font-weight="bold">04  PIT WALL</text><use href="#motif-4" x="-20" y="142" width="280" height="137"/></g>
+<g class="spot spot-5" transform="translate(1294 77)"><use href="#garage" width="240" height="450"/><text x="15" y="47" fill="#ffd5a8" font-family="monospace" font-size="23" font-weight="bold">05  SIGNAL</text><use href="#motif-5" x="-17" y="142" width="274" height="137"/></g>
+<path d="M-260 95h542v238h-542zM1544 95h550v238h-550z" fill="url(#ribs)" stroke="#5b4d3b" stroke-width="2"/>
+<path d="M-420 502h2500v12H-420z" fill="url(#checks)"/>
+</g>
+<g class="shot-art" transform="translate(0 0)">
+<path d="M257 478v36m286-36v36" stroke="#151311" stroke-width="12"/>
+<rect x="220" y="330" width="360" height="140" rx="8" class="camera-screen"/>
+<path d="M241 362h315" stroke="#695349" stroke-width="1"/>
+<circle cx="250" cy="351" r="4" class="screen-light"/>
+<text x="266" y="355" class="screen-type" font-size="12" letter-spacing="3">GARAGE ENTRY / ON AIR</text>
+<text x="242" y="401" class="screen-type screen-title" font-size="26">DOUBLE-CHARGE</text>
+<text x="242" y="435" class="screen-type screen-detail" font-size="17" opacity=".75">KAFKA REPLAY</text>
+</g></g>
+<g class="camera shot-engineer">
+<path d="M0 48h800v450H0z" fill="url(#ribs)"/><path d="M0 440h800v110H0z" fill="#312b23"/>
+<g class="shot-art">
+<path d="M32 550 95 284l137-75 72 72-89 216-30 53zm736 0-63-266-137-75-72 72 89 216 30 53z" fill="#262927" stroke="#5b584e" stroke-width="4"/>
+<path d="m108 323 131-51m453 51-131-51" stroke="var(--team)" stroke-width="18"/>
+<rect x="164" y="110" width="472" height="318" rx="24" fill="#121211" stroke="#766857" stroke-width="4"/>
+<rect x="183" y="131" width="434" height="274" rx="9" class="camera-screen"/>
+<path d="M202 225h390m-390 89h390m-390 45h390" stroke="#514239" stroke-width="1"/>
+<path d="M203 328h61l32-27 50 30 37-73 35 43h48l41-38 33 31h54" stroke="var(--team)" stroke-width="4" fill="none"/>
+<text x="205" y="164" class="screen-type" font-size="13" letter-spacing="3">ENGINEERING / LIVE TRACE</text>
+<text x="205" y="200" class="screen-type screen-title" font-size="29">FAULT INJECTION</text>
+<text x="205" y="384" class="screen-type screen-detail" font-size="16" opacity=".75">INSPECT THE HANDOFF</text>
+<path d="M136 340c6-31 30-52 48-47l19 22-16 73-37 7zm528 0c-6-31-30-52-48-47l-19 22 16 73 37 7z" fill="#b49a7b" stroke="#4e3b2c" stroke-width="4"/>
+</g></g>
+<g class="camera shot-driver">
+<path d="M0 93h800v190H0z" fill="#765b42"/><path d="m311 173-154 377h486L489 173z" fill="#3b372f"/><path d="M396 185v257" stroke="#bca27e" stroke-width="3" stroke-dasharray="20 17"/>
+<g class="shot-art">
+<path d="M0 410 92 303 236 280l49-114h230l49 114 144 23 92 107v140H0z" fill="#211916" stroke="var(--team)" stroke-width="7"/>
+<path d="M132 270 193 99h414l62 171M400 105v81" fill="none" stroke="#161514" stroke-width="26"/>
+<path d="M162 445 198 303l98-38h208l98 38 36 142-108 55H270z" fill="#111111" stroke="#837362" stroke-width="6"/>
+<path d="M272 322h256v119H272z" class="camera-screen"/>
+<path d="M286 308h19m13 0h19m13 0h19m13 0h19m13 0h19m13 0h19m13 0h19" stroke="var(--team)" stroke-width="7"/>
+<text x="290" y="348" class="screen-type" font-size="11" letter-spacing="2">DRIVER DISPLAY</text>
+<text x="290" y="385" class="screen-type screen-title" font-size="19">REPLAY RESULT</text>
+<text x="290" y="413" class="screen-type screen-detail" font-size="13" opacity=".8">CHECK THE SIGNAL</text>
+<g fill="var(--team)"><circle cx="235" cy="355" r="8"/><circle cx="230" cy="395" r="8"/><circle cx="565" cy="355" r="8"/><circle cx="570" cy="395" r="8"/></g>
+</g></g>
+<g class="camera shot-principal">
+<path d="M0 70h800v430H0z" fill="url(#ribs)"/><path d="M0 443h800v107H0z" fill="#332e27"/><path d="M0 77h800" stroke="var(--team)" stroke-width="5"/>
+<g class="shot-art">
+<path d="M102 161h449v213H102z" fill="#302b24" stroke="#8e7a60" stroke-width="3"/>
+<rect x="118" y="177" width="417" height="176" rx="4" class="camera-screen"/>
+<text x="138" y="210" class="screen-type" font-size="13" letter-spacing="3">PIT WALL / DECISION LOG</text>
+<text x="138" y="260" class="screen-type screen-title" font-size="28">SHIP OR HOLD?</text>
+<path d="M138 280h380" stroke="#655244"/><text x="138" y="319" class="screen-type screen-detail" font-size="16" opacity=".8">THE CALL</text>
+<path d="M71 376h680v23H71zM106 402v113m578-113v113" fill="#4a4034" stroke="#827053" stroke-width="7"/>
+<path d="M606 525 566 386l-45-41 29-43 69 17 56 71 19 135z" fill="#252728" stroke="#726452" stroke-width="3"/>
+<path d="m566 386 46 22 44 115" fill="none" stroke="var(--team)" stroke-width="11"/>
+<path d="M569 268q-18-41 13-65 67-28 91 33l-4 55-43 34-37-17z" fill="#987659" stroke="#483729" stroke-width="3"/>
+<path d="M568 265q-23-70 46-76 63-11 64 52m-87 37-24 13-23-4" fill="none" stroke="#1b1a18" stroke-width="13"/>
+<rect x="568" y="240" width="25" height="45" rx="8" fill="#242321" stroke="#a58a6a" stroke-width="3"/>
+<path d="M661 391h44l14 118h-88m62 0v25" fill="none" stroke="#746454" stroke-width="9"/>
+</g></g>
+</svg><div class="hud"><span class="shot-name" id="shot-name">Garage display</span><span class="shot-meta">Scroll to cut cameras</span></div><div class="meter"><i></i></div></figure>
+<div class="bays">
+<article class="bay" id="double-charge" data-station="Race control" data-team="Double-Charge" data-line="KAFKA REPLAY" data-color="#ff7054"><div class="beat" data-title="DOUBLE-CHARGE" data-detail="KAFKA REPLAY"><div class="bay-no">Bay 01 / Race control</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-1"/></svg><h2>Double-Charge Lab</h2><div class="tags">Java · Kafka · PostgreSQL · Docker</div><p>Crash a payment worker after the database commit but before the Kafka acknowledgment. Then replay the same event and see why the placement of the duplicate guard matters.</p><p class="proof"><strong>2 charges vs. 1:</strong> same event, two implementations, one synthetic failure.</p><div class="links"><a class="button" href="/#lab">Run the replay ↗</a><a class="button" href="https://github.com/nathannunes/double-charge-lab">Source ↗</a></div></div>
+<section class="beat" data-title="FAULT INJECTION" data-detail="CRASH AFTER COMMIT"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Create the exact failure window</h3><p>The database commit succeeds. The worker crashes before Kafka hears that the event is done. No second payment event is needed.</p></section>
+<section class="beat" data-title="REPLAY RESULT" data-detail="2 VS. 1 CHARGE"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Read the ledger, not the delivery count</h3><p>Kafka redelivers the same event. Without a guard the ledger records two charges; with the guard it records one.</p></section>
+<section class="beat" data-title="ONE TRANSACTION" data-detail="RETRY SAFELY"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Make the retry safe</h3><p>The event ID and the ledger write belong in the same transaction. Otherwise, a crash can still split the two decisions.</p></section></article>
+<article class="bay" id="rule-replay" data-station="Scrutineering" data-team="Rule Replay" data-line="HISTORICAL CQL MODEL" data-color="#ffae79"><div class="beat" data-title="RULE REPLAY" data-detail="HISTORICAL CQL MODEL"><div class="bay-no">Bay 02 / Scrutineering</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-2"/></svg><h2>Rule Replay Lab</h2><div class="tags">Clinical informatics · Rule testing</div><p>Two clinic feeds describe the same synthetic history. Step through a historical rule’s simplified population check and trace how different representations can change the result.</p><p class="proof"><strong>Inspect the evidence:</strong> normalize known differences and abstain when the history is incomplete.</p><div class="links"><a class="button" href="/projects/rule-replay-lab">Open interactive lab ↗</a><a class="button" href="https://github.com/nathannunes/rule-replay-lab">Source ↗</a></div></div>
+<section class="beat" data-title="COMPARE FEEDS" data-detail="SAME SYNTHETIC HISTORY"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Put both timelines side by side</h3><p>The feeds describe the same synthetic history using different date and coding representations. The lab lets you inspect those inputs instead of hiding them behind a verdict.</p></section>
+<section class="beat" data-title="REPLAY THE RULE" data-detail="INSPECT THE VERDICT"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Follow the rule through the inputs</h3><p>Step through the narrow JavaScript model of one published historical population predicate. It is not a clinical recommendation or a direct execution of the complete rule.</p></section>
+<section class="beat" data-title="HOLD IF UNCLEAR" data-detail="MISSING HISTORY"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Don’t guess where the data ends</h3><p>Normalize representations that are known to be equivalent. When the information is incomplete, preserve the uncertainty instead of inventing an answer.</p></section></article>
+<article class="bay" id="cohort" data-station="Data toolbox" data-team="Cohort Sentinel" data-line="SYNTHETIC DATA AUDIT" data-color="#8ddfbe"><div class="beat" data-title="COHORT SENTINEL" data-detail="SYNTHETIC DATA AUDIT"><div class="bay-no">Bay 03 / Data toolbox</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-3"/></svg><h2>Cohort Sentinel</h2><div class="tags">Python · Agentic audit · Data quality</div><p>A synthetic hospital feed can keep its row count and still lose much of its usable data. An audit agent investigates the anomalies; a deterministic gate decides when a cohort needs review.</p><p class="proof"><strong>25 planted faults caught:</strong> a row-count check caught none on the same synthetic benchmark.</p><div class="links"><a class="button" href="https://github.com/nathannunes/cohort-sentinel">Methods and demo ↗</a></div></div>
+<section class="beat" data-title="CHECK BY SITE" data-detail="ROW COUNTS STILL MATCH"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Look past the row count</h3><p>Break down the feed by site and inspect missingness, chronology, coding, and duplicates. An unchanged top-line count does not show any of those failures.</p></section>
+<section class="beat" data-title="DENOMINATOR SHIFT" data-detail="39/100 TO 5/10"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Watch the denominator fall</h3><p>In one controlled fixture, the illustrative follow-up rate moves from 39 of 100 to 5 of 10 usable rows. The apparent rate rises while the data quality gets worse.</p></section>
+<section class="beat" data-title="HOLD THE COHORT" data-detail="EVIDENCE BEFORE RELEASE"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Let the gate make the call</h3><p>The agent prioritizes checks. A deterministic gate decides whether to hold the cohort, so the audit does not rely on an AI model’s confidence.</p></section></article>
+<article class="bay" id="bottlenecks" data-station="Pit wall" data-team="Research Review" data-line="CLEMSON INTERNAL TOOLS" data-color="#f9cf79"><div class="beat" data-title="RESEARCH REVIEW" data-detail="CLEMSON INTERNAL TOOLS"><div class="bay-no">Bay 04 / Pit wall</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-4"/></svg><h2>Make bottlenecks visible</h2><div class="tags">Clemson · Internal tools · Workflow design</div><p>A single turnaround number couldn’t show where research reviews were waiting. I built three widgets to separate review and revision time, show reviewer workload, and link staff to actionable records.</p><div class="links"><a class="button" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798556550182/single-media-viewer/">Read case study ↗</a></div></div>
+<section class="beat" data-title="SPLIT THE WAIT" data-detail="REVIEW VS. REVISION"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Find out where work is waiting</h3><p>A single turnaround time blends reviewer processing and revisions. Give each part its own measure so staff can distinguish the two.</p></section>
+<section class="beat" data-title="READ THE QUEUE" data-detail="WORKLOAD BY REVIEWER"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Show who has work in flight</h3><p>One widget shows pending and completed assignments alongside recent expedited and full-board review assignments.</p></section>
+<section class="beat" data-title="OPEN THE RECORD" data-detail="GO TO PENDING WORK"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Make the next action obvious</h3><p>A separate widget lists pending reviews with links to the records, so staff can move from seeing the queue to working through it.</p></section></article>
+<article class="bay" id="bioedge" data-station="Signal bench" data-team="BioEdge" data-line="SYNTHETIC SIGNAL BENCH" data-color="#add0ff"><div class="beat" data-title="BIOEDGE" data-detail="SYNTHETIC SIGNAL BENCH"><div class="bay-no">Bay 05 / Signal bench</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-5"/></svg><h2>BioEdge</h2><div class="tags">Arduino · Python · Signal processing</div><p>Explore estimating respiration from an optical pulse signal. Synthetic inputs make it possible to check whether the estimator follows the intended rhythm or mistakes stronger interference for breathing.</p><p class="proof"><strong>Prototype:</strong> simulated signals are not clinical measurements.</p><div class="links"><a class="button" href="https://github.com/nathannunes/BioEdge">Explore the prototype ↗</a></div></div>
+<section class="beat" data-title="BUILD THE INPUT" data-detail="KNOWN BREATHING RHYTHM"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Start with a signal you understand</h3><p>Synthetic signals give you a known breathing rhythm and the ability to introduce interference deliberately.</p></section>
+<section class="beat" data-title="READ THE TRACE" data-detail="RHYTHM VS. INTERFERENCE"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">See what the estimator follows</h3><p>An amplitude-only estimate can lock onto stronger interference. The synthetic bench makes that failure visible without claiming a real sensor result.</p></section>
+<section class="beat" data-title="SEPARATE EVIDENCE" data-detail="PROTOTYPE ONLY"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Keep the claim as small as the test</h3><p>A controlled signal is useful for debugging an estimator. It does not establish how the system performs on measured or clinical data.</p></section></article>
+</div></div>
+</main>
+<footer class="finish"><div class="frame"><div class="kicker">End of pit lane</div><h2>Back to the grid.</h2><div class="links"><a class="button" href="/">Portfolio home ↗</a><a class="button" href="https://github.com/nathannunes">GitHub ↗</a></div></div></footer>
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const stage = document.querySelector('.stage');
+  const bays = Array.from(document.querySelectorAll('.bay'));
+  const beats = Array.from(document.querySelectorAll('.beat'));
+  const links = Array.from(document.querySelectorAll('.pitnav a'));
+  const shots = Array.from(document.querySelectorAll('.camera'));
+  const shotNames = ['Garage display', 'Engineer’s tablet', 'Driver’s dash', 'Team principal'];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const station = document.querySelector('#station');
+  const lap = document.querySelector('#lap');
+  const cameraName = document.querySelector('#shot-name');
+  let active = -1;
+  let frame = 0;
+  function update() {
+    frame = 0;
+    const mobile = matchMedia('(max-width: 760px)').matches;
+    const marker = mobile ? Math.min(innerHeight * .7, Math.max(innerHeight * .51, stage.getBoundingClientRect().bottom + 54)) : innerHeight * .53;
+    const centers = beats.map(beat => {
+      const rect = beat.getBoundingClientRect();
+      return rect.top + (mobile ? Math.min(rect.height * .2, 62) : Math.min(rect.height * .42, 157));
+    });
+    let index = 0;
+    while (index < beats.length - 1 && centers[index + 1] <= marker) index++;
+    const fraction = index === beats.length - 1 ? 0 : Math.max(0, Math.min(1, (marker - centers[index]) / (centers[index + 1] - centers[index])));
+    const teamIndex = Math.floor(index / 4);
+    const shot = index % 4;
+    if (index !== active) {
+      if (active >= 0) links[Math.floor(active / 4)].removeAttribute('aria-current');
+      links[teamIndex].setAttribute('aria-current', 'location');
+      active = index;
+      stage.dataset.bay = String(teamIndex + 1);
+      stage.dataset.shot = String(shot);
+      const team = bays[teamIndex].dataset;
+      stage.style.setProperty('--team', team.color);
+      stage.style.setProperty('--pan', (-250 * teamIndex) + 'px');
+      station.textContent = 'Team ' + String(teamIndex + 1).padStart(2, '0') + ' / ' + team.team;
+      lap.textContent = String(shot + 1).padStart(2, '0') + ' / 04';
+      cameraName.textContent = shotNames[shot];
+      shots[shot].querySelector('.screen-title').textContent = beats[index].dataset.title;
+      shots[shot].querySelector('.screen-detail').textContent = beats[index].dataset.detail;
+    }
+    stage.style.setProperty('--bob', (reduced.matches ? 0 : -10 * fraction).toFixed(2) + 'px');
+    stage.style.setProperty('--progress', String((index + (index === beats.length - 1 ? 1 : fraction)) / beats.length));
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(update); }
+  addEventListener('scroll', queue, {passive:true});
+  addEventListener('resize', queue);
+  addEventListener('pageshow', queue);
+  reduced.addEventListener('change', queue);
+  update();
+})();
+</script>
+</body></html>

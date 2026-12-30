@@ -5,6 +5,7 @@ NODE=nathan
 EXPECTED_DNS=nathan.tail7c3c5a.ts.net
 LABEL=dev.nathannunes.portfolio
 PROJECT=/projects/rule-replay-lab
+PIT=/projects
 test -r "$PWD/public/index.html" || { echo "Missing public/index.html" >&2; exit 1; }
 if [ "$(id -u)" = 0 ]; then d() { docker "$@"; }; else d() { sudo docker "$@"; }; fi
 ours() {
@@ -23,6 +24,8 @@ publish_files() {
   method=$1
   test -r "$PWD/public/assets/sf26.js" || { echo "Missing public/assets/sf26.js; pull the complete checkout" >&2; exit 1; }
   test -r "$PWD/public$PROJECT.html" || { echo "Missing built Rule Replay Lab page; pull the complete checkout" >&2; exit 1; }
+  test -r "$PWD/public$PIT.html" || { echo "Missing project pit lane page; pull the complete checkout" >&2; exit 1; }
+  ts "$method" --bg --https=443 --set-path="$PIT" "/portfolio$PIT.html"
   ts "$method" --bg --https=443 --set-path="$PROJECT" "/portfolio$PROJECT.html"
   ts "$method" --bg --https=443 --set-path=/assets/sf26.js /portfolio/assets/sf26.js
   ts "$method" --bg --https=443 /portfolio/index.html
@@ -56,6 +59,7 @@ case "${1:-start}" in
   unpublish)
     ours
     if ts funnel --https=443 --set-path="$PROJECT" off; then :; fi
+    if ts funnel --https=443 --set-path="$PIT" off; then :; fi
     if ts funnel --https=443 --set-path=/assets/sf26.js off; then :; fi
     ts funnel --https=443 off ;;
   status)

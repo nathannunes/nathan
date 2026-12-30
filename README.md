@@ -46,3 +46,7 @@ The desktop mesh is an original illustration of the 2026 SF-26 launch configurat
 ## Rule Replay Lab
 
 The page at `/projects/rule-replay-lab` is a built, self-contained copy of `demo.html` from [its independent source repository](https://github.com/nathannunes/rule-replay-lab). On the existing portfolio host, run `git pull --ff-only && sh portfolio.sh public` from this checkout to register the additional single-file Funnel mapping. No container rebuild or new port is needed. The public route remains unavailable until the host applies the mapping.
+
+### Project pit lane
+
+The portfolio home links to `/projects`: five project teams, each with a garage display, engineer’s tablet, driver’s dash and pit-wall decision. The scroll camera and team colors are local SVG/CSS; no network, data, or extra package needed to load the page. The original `/projects/rule-replay-lab` route remains independent. In an existing checkout, run `git pull --ff-only && sh portfolio.sh public` to register both file routes on the existing Funnel. Use `sh portfolio.sh private` instead for tailnet-only access.

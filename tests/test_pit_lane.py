@@ -38,24 +38,50 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Routes, directory=root / 'pub
             assert page.locator('.bay').count() == 5
             assert page.locator('.beat').count() == 20
             stage = page.locator('.stage')
+            if reduced == 'no-preference':
+                expect(page.locator('.pit-world')).to_be_visible()
+                expect(page.locator('.start-panel')).not_to_be_visible()
+                assert page.evaluate("document.querySelector('.pit-world').width > 200")
+            else:
+                expect(page.locator('.pit-world')).not_to_be_visible()
             if width == 1440:
                 page.screenshot(path=previews / 'pit-lane-desktop.png')
             for index in range(20):
                 team, shot = divmod(index, 4)
                 page.locator('.beat').nth(index).evaluate('''beat => {
                   const box = beat.getBoundingClientRect();
-                  const threshold = innerHeight * .53;
-                  window.scrollTo({top:scrollY + box.top + (innerWidth <= 760 ? Math.min(box.height * .2,62) : Math.min(box.height * .42,157)) - threshold + 34, behavior:'instant'});
+                  const ride = document.documentElement.classList.contains('ride');
+                  const mobile = innerWidth <= 760;
+                  const threshold = ride ? innerHeight * (mobile ? .78 : .58) : innerHeight * .53;
+                  const target = ride ? Math.min(box.height * (mobile ? .55 : .34), mobile ? 335 : 200) :
+                    mobile ? Math.min(box.height * .2,62) : Math.min(box.height * .42,157);
+                  window.scrollTo({top:scrollY + box.top + target - threshold + 44, behavior:'instant'});
                 }''')
                 expect(stage).to_have_attribute('data-bay', str(team + 1))
                 expect(stage).to_have_attribute('data-shot', str(shot))
                 expect(page.locator('.pitnav a').nth(team)).to_have_attribute('aria-current', 'location')
-                assert page.locator('.camera:visible').count() == 1
+                if reduced == 'reduce':
+                    assert page.locator('.camera:visible').count() == 1
+                else:
+                    travel = float(stage.get_attribute('data-travel'))
+                    assert index <= travel < index + 1, (width, index, travel)
                 assert page.evaluate('document.documentElement.scrollWidth === innerWidth')
                 if index in [0, 1, 2, 3, 4] and width == 1440:
                     page.screenshot(path=previews / f'pit-lane-shot-{index + 1}.png')
                 if index == 2 and width == 390:
                     page.screenshot(path=previews / 'pit-lane-mobile.png')
+            if width == 1440:
+                def travel_at(offset):
+                    page.locator('.beat').nth(2).evaluate("""(beat, offset) => {
+                      const b = beat.getBoundingClientRect();
+                      scrollTo({top: scrollY + b.top + Math.min(b.height * .34, 200) - innerHeight * .58 + offset, behavior: 'instant'});
+                    }""", offset)
+                    page.evaluate("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))")
+                    return (float(stage.get_attribute('data-travel')), page.locator('.pit-world').evaluate("el => el.toDataURL()"))
+                a, before = travel_at(90)
+                b, after = travel_at(220)
+                c, _ = travel_at(90)
+                assert 2 < a < b < 3 and a == c and before != after
             page.get_by_role('link', name='02, Rule Replay Lab').click()
             expect(stage).to_have_attribute('data-bay', '2')
             expect(stage).to_have_attribute('data-shot', '0')

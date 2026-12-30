@@ -53,13 +53,64 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 }
 @media(max-height:460px) and (orientation:landscape){.stage .scene{max-height:49svh}}
 @media(prefers-reduced-motion:reduce){.shot-art{transform:none}}
+
+/* The ride is a single full-bleed set. Cards and the pit map are overlays, not slides. */
+.pit-world,.rig-start{display:none}
+.ride .hero{min-height:min(69svh,620px);display:grid;align-items:center;background:radial-gradient(ellipse at 62% 70%,#523743,transparent 64%),linear-gradient(155deg,#302d3b 5%,#15151b 82%);position:relative}
+.ride .hero::after{content:"";position:absolute;bottom:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--red) 0 12%,transparent 12% 15%,var(--red) 15% 17%,transparent 17%)}
+.ride .hero h1 span{color:#ff795d}
+.ride .lane{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:0;isolation:isolate}
+.ride .stage,.ride .bays{grid-area:1/1}
+.ride .stage{display:block;top:var(--nav);margin:0;border:0;height:calc(100svh - var(--nav));box-shadow:none;background:#282632;width:100%}
+.ride .scene{display:none}
+.ride .pit-world{display:block;width:100%;height:100%;position:absolute;inset:0}
+.ride .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121118a8,transparent 50%),linear-gradient(0deg,#17141eb3,transparent 29%);pointer-events:none}
+.ride .stage .hud{position:absolute;z-index:1;left:clamp(18px,4vw,70px);right:clamp(18px,4vw,70px);top:10px;padding:0;text-shadow:0 2px 5px #000;color:#fff4e3}
+.ride .stage .hud + .scene + .hud{top:auto;bottom:10px}
+.ride .stage .meter{position:absolute;left:0;right:0;bottom:0;z-index:2;background:#1c1927}
+.ride .meter i{background:var(--team)}
+.ride .bays{z-index:2;width:min(510px,43%);margin-left:clamp(18px,4vw,70px);pointer-events:none}
+.ride .bay{border:0;scroll-margin-top:var(--nav)}
+.ride .beat{min-height:clamp(390px,66svh,720px);padding:clamp(80px,15svh,140px) 0 44px;justify-content:center;border:0}
+.ride .beat:last-child{min-height:clamp(400px,72svh,740px)}
+.ride .beat-content{border:1px solid #7b666555;border-left:3px solid #ff785b;padding:clamp(.8rem,2.3vw,1.8rem);background:linear-gradient(140deg,#15151bef,#181820e8);box-shadow:0 18px 50px #0b091a54;pointer-events:auto}
+.ride .bay h2{font-size:clamp(2.4rem,5vw,5.2rem)}
+.ride .beat-heading{font-size:clamp(1.8rem,3vw,3rem);font-weight:900;line-height:.98;letter-spacing:-.055em;margin:.28em 0 .25em;text-wrap:balance}
+.ride .bay p{color:#eee3d4}
+.ride .pitnav{background:#211e28}
+.ride .rig-start{display:inline-flex;gap:.5rem;align-items:center;margin-top:1.3rem;min-height:44px;padding:.65rem .9rem;text-decoration:none;background:#f4ead8;color:#181521}
+.rig-start:hover{background:#ff937e}
+.ride .start-panel{position:fixed;z-index:8;inset:0;background:#16141d;display:grid;place-items:center;pointer-events:none;transition:opacity .38s;opacity:0;visibility:hidden}
+.ride.ignition .start-panel{opacity:1;visibility:visible}
+.start-box{text-align:center;font:700 .72rem var(--mono);color:#f3e6d6;letter-spacing:.25em}
+.start-lights{display:flex;gap:.6rem;justify-content:center;margin:1.2rem 0}
+.start-lights i{width:clamp(25px,6vw,48px);aspect-ratio:1;border-radius:50%;background:#3c262e;border:1px solid #804044;animation:signal .45s both;animation-delay:calc(var(--light)*70ms)}
+@keyframes signal{0%{background:#3c262e}70%,100%{background:#ff5a43;box-shadow:0 0 24px #ff58376e}}
+@media(max-width:760px){
+.ride .hero{min-height:64svh}
+.ride .lane{display:grid;width:100%;margin:0}
+.ride .stage{height:calc(100svh - var(--nav));margin:0}
+.ride .stage::after{background:linear-gradient(0deg,#17141ed5,transparent 51%)}
+.ride .bays{width:calc(100% - 28px);margin-inline:14px}
+.ride .beat{min-height:clamp(450px,76svh,640px);padding:clamp(180px,40svh,355px) 0 46px;justify-content:flex-end}
+.ride .beat:last-child{min-height:clamp(470px,78svh,700px)}
+.ride .beat-content{padding:.82rem;max-width:510px}
+.ride .bay h2{font-size:clamp(2.35rem,9vw,3.8rem)}
+.ride .beat-heading{font-size:clamp(1.7rem,7vw,2.8rem)}
+.ride .stage .hud{font-size:.68rem}
+}
+@media(max-height:470px) and (orientation:landscape){
+.ride .stage{min-height:330px}
+.ride .beat{min-height:360px;padding-top:100px}
+}
 </style>
 </head>
 <body>
+<div class="start-panel" aria-hidden="true" hidden><div class="start-box">GARAGE SYSTEMS CHECK<div class="start-lights"><i style="--light:0"></i><i style="--light:1"></i><i style="--light:2"></i><i style="--light:3"></i><i style="--light:4"></i></div>PIT LANE / NATHAN NUNES</div></div>
 <a class="skip" href="#bays">Skip to projects</a>
 <header class="top"><div class="frame"><a class="brand" href="/"><span class="crest" aria-hidden="true">NN</span>Nathan Nunes</a><a class="mono" href="/">← Home</a></div></header>
 <main>
-<section class="hero" aria-labelledby="title"><div class="hero-inner frame"><div><div class="kicker">Portfolio / Engineering garage</div><h1 id="title">Pit <span>Lane</span></h1></div><div><p>Five projects about what breaks, what the data hides, and how to make it visible.</p><div class="track-line">Scroll the lane · 5 teams · 4 shots each</div></div></div></section>
+<section class="hero" aria-labelledby="title"><div class="hero-inner frame"><div><div class="kicker">Portfolio / Engineering garage</div><h1 id="title">Pit <span>Lane</span></h1></div><div><p>Five projects about what breaks, what the data hides, and how to make it visible.</p><div class="track-line">Scroll the lane · 5 teams · 4 stops each</div><a class="mono rig-start" href="#double-charge">Enter pit lane ↓</a></div></div></section>
 <nav class="pitnav" aria-label="Jump to a project"><ol class="frame">
 <li><a href="#double-charge" aria-label="01, Double-Charge Lab" aria-current="location"><b>01</b><span class="nav-label">Replay</span></a></li>
 <li><a href="#rule-replay" aria-label="02, Rule Replay Lab"><b>02</b><span class="nav-label">Rule replay</span></a></li>
@@ -83,7 +134,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 <symbol id="garage" viewBox="0 0 240 450"><path d="M1 1h238v305H1z" fill="#302a23" stroke="#695a45" stroke-width="2"/><path d="M8 93h224v213H8z" fill="#181714" stroke="#8e7c61" stroke-width="3"/><path d="M8 94h224v58H8z" fill="url(#ribs)"/><path d="M23 305 71 228h98l48 77z" fill="#5a4b39" opacity=".45"/><path d="M3 305h232v13H3z" fill="#cdb798"/><path d="M9 319h222v104H9z" fill="#34302a"/><path d="m28 321-12 91m196-91 12 91m-205-16h204" fill="none" stroke="#bf9a62" stroke-width="2"/><path d="M23 157h194" stroke="#ffb784" stroke-width="4"/><path d="M22 163h196l-35 115H36z" fill="#f1a877" opacity=".09"/></symbol>
 </defs></svg>
 <div class="lane frame" id="bays">
-<figure class="stage" data-bay="1" data-shot="0" aria-hidden="true"><figcaption class="hud"><span><i class="lamp"></i><span id="station">Team 01 / Double-Charge</span></span><span id="lap">01 / 04</span></figcaption>
+<figure class="stage" data-bay="1" data-shot="0" aria-hidden="true"><canvas class="pit-world"></canvas><figcaption class="hud"><span><i class="lamp"></i><span id="station">Team 01 / Double-Charge</span></span><span id="lap">01 / 04</span></figcaption>
 <svg class="scene" viewBox="0 0 800 550" xmlns="http://www.w3.org/2000/svg">
 <rect width="800" height="550" fill="#25211c"/><path d="M0 430h800v120H0z" fill="#33302b"/>
 <g class="camera shot-garage"><g class="scenery">
@@ -151,32 +202,205 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 </g></g>
 </svg><div class="hud"><span class="shot-name" id="shot-name">Garage display</span><span class="shot-meta">Scroll to cut cameras</span></div><div class="meter"><i></i></div></figure>
 <div class="bays">
-<article class="bay" id="double-charge" data-station="Race control" data-team="Double-Charge" data-line="KAFKA REPLAY" data-color="#ff7054"><div class="beat" data-title="DOUBLE-CHARGE" data-detail="KAFKA REPLAY"><div class="bay-no">Bay 01 / Race control</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-1"/></svg><h2>Double-Charge Lab</h2><div class="tags">Java · Kafka · PostgreSQL · Docker</div><p>Crash a payment worker after the database commit but before the Kafka acknowledgment. Then replay the same event and see why the placement of the duplicate guard matters.</p><p class="proof"><strong>2 charges vs. 1:</strong> same event, two implementations, one synthetic failure.</p><div class="links"><a class="button" href="/#lab">Run the replay ↗</a><a class="button" href="https://github.com/nathannunes/double-charge-lab">Source ↗</a></div></div>
-<section class="beat" data-title="FAULT INJECTION" data-detail="CRASH AFTER COMMIT"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Create the exact failure window</h3><p>The database commit succeeds. The worker crashes before Kafka hears that the event is done. No second payment event is needed.</p></section>
-<section class="beat" data-title="REPLAY RESULT" data-detail="2 VS. 1 CHARGE"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Read the ledger, not the delivery count</h3><p>Kafka redelivers the same event. Without a guard the ledger records two charges; with the guard it records one.</p></section>
-<section class="beat" data-title="ONE TRANSACTION" data-detail="RETRY SAFELY"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Make the retry safe</h3><p>The event ID and the ledger write belong in the same transaction. Otherwise, a crash can still split the two decisions.</p></section></article>
-<article class="bay" id="rule-replay" data-station="Scrutineering" data-team="Rule Replay" data-line="HISTORICAL CQL MODEL" data-color="#ffae79"><div class="beat" data-title="RULE REPLAY" data-detail="HISTORICAL CQL MODEL"><div class="bay-no">Bay 02 / Scrutineering</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-2"/></svg><h2>Rule Replay Lab</h2><div class="tags">Clinical informatics · Rule testing</div><p>Two clinic feeds describe the same synthetic history. Step through a historical rule’s simplified population check and trace how different representations can change the result.</p><p class="proof"><strong>Inspect the evidence:</strong> normalize known differences and abstain when the history is incomplete.</p><div class="links"><a class="button" href="/projects/rule-replay-lab">Open interactive lab ↗</a><a class="button" href="https://github.com/nathannunes/rule-replay-lab">Source ↗</a></div></div>
-<section class="beat" data-title="COMPARE FEEDS" data-detail="SAME SYNTHETIC HISTORY"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Put both timelines side by side</h3><p>The feeds describe the same synthetic history using different date and coding representations. The lab lets you inspect those inputs instead of hiding them behind a verdict.</p></section>
-<section class="beat" data-title="REPLAY THE RULE" data-detail="INSPECT THE VERDICT"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Follow the rule through the inputs</h3><p>Step through the narrow JavaScript model of one published historical population predicate. It is not a clinical recommendation or a direct execution of the complete rule.</p></section>
-<section class="beat" data-title="HOLD IF UNCLEAR" data-detail="MISSING HISTORY"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Don’t guess where the data ends</h3><p>Normalize representations that are known to be equivalent. When the information is incomplete, preserve the uncertainty instead of inventing an answer.</p></section></article>
-<article class="bay" id="cohort" data-station="Data toolbox" data-team="Cohort Sentinel" data-line="SYNTHETIC DATA AUDIT" data-color="#8ddfbe"><div class="beat" data-title="COHORT SENTINEL" data-detail="SYNTHETIC DATA AUDIT"><div class="bay-no">Bay 03 / Data toolbox</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-3"/></svg><h2>Cohort Sentinel</h2><div class="tags">Python · Agentic audit · Data quality</div><p>A synthetic hospital feed can keep its row count and still lose much of its usable data. An audit agent investigates the anomalies; a deterministic gate decides when a cohort needs review.</p><p class="proof"><strong>25 planted faults caught:</strong> a row-count check caught none on the same synthetic benchmark.</p><div class="links"><a class="button" href="https://github.com/nathannunes/cohort-sentinel">Methods and demo ↗</a></div></div>
-<section class="beat" data-title="CHECK BY SITE" data-detail="ROW COUNTS STILL MATCH"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Look past the row count</h3><p>Break down the feed by site and inspect missingness, chronology, coding, and duplicates. An unchanged top-line count does not show any of those failures.</p></section>
-<section class="beat" data-title="DENOMINATOR SHIFT" data-detail="39/100 TO 5/10"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Watch the denominator fall</h3><p>In one controlled fixture, the illustrative follow-up rate moves from 39 of 100 to 5 of 10 usable rows. The apparent rate rises while the data quality gets worse.</p></section>
-<section class="beat" data-title="HOLD THE COHORT" data-detail="EVIDENCE BEFORE RELEASE"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Let the gate make the call</h3><p>The agent prioritizes checks. A deterministic gate decides whether to hold the cohort, so the audit does not rely on an AI model’s confidence.</p></section></article>
-<article class="bay" id="bottlenecks" data-station="Pit wall" data-team="Research Review" data-line="CLEMSON INTERNAL TOOLS" data-color="#f9cf79"><div class="beat" data-title="RESEARCH REVIEW" data-detail="CLEMSON INTERNAL TOOLS"><div class="bay-no">Bay 04 / Pit wall</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-4"/></svg><h2>Make bottlenecks visible</h2><div class="tags">Clemson · Internal tools · Workflow design</div><p>A single turnaround number couldn’t show where research reviews were waiting. I built three widgets to separate review and revision time, show reviewer workload, and link staff to actionable records.</p><div class="links"><a class="button" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798556550182/single-media-viewer/">Read case study ↗</a></div></div>
-<section class="beat" data-title="SPLIT THE WAIT" data-detail="REVIEW VS. REVISION"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Find out where work is waiting</h3><p>A single turnaround time blends reviewer processing and revisions. Give each part its own measure so staff can distinguish the two.</p></section>
-<section class="beat" data-title="READ THE QUEUE" data-detail="WORKLOAD BY REVIEWER"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Show who has work in flight</h3><p>One widget shows pending and completed assignments alongside recent expedited and full-board review assignments.</p></section>
-<section class="beat" data-title="OPEN THE RECORD" data-detail="GO TO PENDING WORK"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Make the next action obvious</h3><p>A separate widget lists pending reviews with links to the records, so staff can move from seeing the queue to working through it.</p></section></article>
-<article class="bay" id="bioedge" data-station="Signal bench" data-team="BioEdge" data-line="SYNTHETIC SIGNAL BENCH" data-color="#add0ff"><div class="beat" data-title="BIOEDGE" data-detail="SYNTHETIC SIGNAL BENCH"><div class="bay-no">Bay 05 / Signal bench</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-5"/></svg><h2>BioEdge</h2><div class="tags">Arduino · Python · Signal processing</div><p>Explore estimating respiration from an optical pulse signal. Synthetic inputs make it possible to check whether the estimator follows the intended rhythm or mistakes stronger interference for breathing.</p><p class="proof"><strong>Prototype:</strong> simulated signals are not clinical measurements.</p><div class="links"><a class="button" href="https://github.com/nathannunes/BioEdge">Explore the prototype ↗</a></div></div>
-<section class="beat" data-title="BUILD THE INPUT" data-detail="KNOWN BREATHING RHYTHM"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Start with a signal you understand</h3><p>Synthetic signals give you a known breathing rhythm and the ability to introduce interference deliberately.</p></section>
-<section class="beat" data-title="READ THE TRACE" data-detail="RHYTHM VS. INTERFERENCE"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">See what the estimator follows</h3><p>An amplitude-only estimate can lock onto stronger interference. The synthetic bench makes that failure visible without claiming a real sensor result.</p></section>
-<section class="beat" data-title="SEPARATE EVIDENCE" data-detail="PROTOTYPE ONLY"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Keep the claim as small as the test</h3><p>A controlled signal is useful for debugging an estimator. It does not establish how the system performs on measured or clinical data.</p></section></article>
+<article class="bay" id="double-charge" data-station="Race control" data-team="Double-Charge" data-line="KAFKA REPLAY" data-color="#ff7054"><div class="beat" data-title="DOUBLE-CHARGE" data-detail="KAFKA REPLAY"><div class="beat-content"><div class="bay-no">Bay 01 / Race control</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-1"/></svg><h2>Double-Charge Lab</h2><div class="tags">Java · Kafka · PostgreSQL · Docker</div><p>Crash a payment worker after the database commit but before the Kafka acknowledgment. Then replay the same event and see why the placement of the duplicate guard matters.</p><p class="proof"><strong>2 charges vs. 1:</strong> same event, two implementations, one synthetic failure.</p><div class="links"><a class="button" href="/#lab">Run the replay ↗</a><a class="button" href="https://github.com/nathannunes/double-charge-lab">Source ↗</a></div></div></div>
+<section class="beat" data-title="FAULT INJECTION" data-detail="CRASH AFTER COMMIT"><div class="beat-content"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Create the exact failure window</h3><p>The database commit succeeds. The worker crashes before Kafka hears that the event is done. No second payment event is needed.</p></div></section>
+<section class="beat" data-title="REPLAY RESULT" data-detail="2 VS. 1 CHARGE"><div class="beat-content"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Read the ledger, not the delivery count</h3><p>Kafka redelivers the same event. Without a guard the ledger records two charges; with the guard it records one.</p></div></section>
+<section class="beat" data-title="ONE TRANSACTION" data-detail="RETRY SAFELY"><div class="beat-content"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Make the retry safe</h3><p>The event ID and the ledger write belong in the same transaction. Otherwise, a crash can still split the two decisions.</p></div></section></article>
+<article class="bay" id="rule-replay" data-station="Scrutineering" data-team="Rule Replay" data-line="HISTORICAL CQL MODEL" data-color="#ffae79"><div class="beat" data-title="RULE REPLAY" data-detail="HISTORICAL CQL MODEL"><div class="beat-content"><div class="bay-no">Bay 02 / Scrutineering</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-2"/></svg><h2>Rule Replay Lab</h2><div class="tags">Clinical informatics · Rule testing</div><p>Two clinic feeds describe the same synthetic history. Step through a historical rule’s simplified population check and trace how different representations can change the result.</p><p class="proof"><strong>Inspect the evidence:</strong> normalize known differences and abstain when the history is incomplete.</p><div class="links"><a class="button" href="/projects/rule-replay-lab">Open interactive lab ↗</a><a class="button" href="https://github.com/nathannunes/rule-replay-lab">Source ↗</a></div></div></div>
+<section class="beat" data-title="COMPARE FEEDS" data-detail="SAME SYNTHETIC HISTORY"><div class="beat-content"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Put both timelines side by side</h3><p>The feeds describe the same synthetic history using different date and coding representations. The lab lets you inspect those inputs instead of hiding them behind a verdict.</p></div></section>
+<section class="beat" data-title="REPLAY THE RULE" data-detail="INSPECT THE VERDICT"><div class="beat-content"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Follow the rule through the inputs</h3><p>Step through the narrow JavaScript model of one published historical population predicate. It is not a clinical recommendation or a direct execution of the complete rule.</p></div></section>
+<section class="beat" data-title="HOLD IF UNCLEAR" data-detail="MISSING HISTORY"><div class="beat-content"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Don’t guess where the data ends</h3><p>Normalize representations that are known to be equivalent. When the information is incomplete, preserve the uncertainty instead of inventing an answer.</p></div></section></article>
+<article class="bay" id="cohort" data-station="Data toolbox" data-team="Cohort Sentinel" data-line="SYNTHETIC DATA AUDIT" data-color="#8ddfbe"><div class="beat" data-title="COHORT SENTINEL" data-detail="SYNTHETIC DATA AUDIT"><div class="beat-content"><div class="bay-no">Bay 03 / Data toolbox</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-3"/></svg><h2>Cohort Sentinel</h2><div class="tags">Python · Agentic audit · Data quality</div><p>A synthetic hospital feed can keep its row count and still lose much of its usable data. An audit agent investigates the anomalies; a deterministic gate decides when a cohort needs review.</p><p class="proof"><strong>25 planted faults caught:</strong> a row-count check caught none on the same synthetic benchmark.</p><div class="links"><a class="button" href="https://github.com/nathannunes/cohort-sentinel">Methods and demo ↗</a></div></div></div>
+<section class="beat" data-title="CHECK BY SITE" data-detail="ROW COUNTS STILL MATCH"><div class="beat-content"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Look past the row count</h3><p>Break down the feed by site and inspect missingness, chronology, coding, and duplicates. An unchanged top-line count does not show any of those failures.</p></div></section>
+<section class="beat" data-title="DENOMINATOR SHIFT" data-detail="39/100 TO 5/10"><div class="beat-content"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Watch the denominator fall</h3><p>In one controlled fixture, the illustrative follow-up rate moves from 39 of 100 to 5 of 10 usable rows. The apparent rate rises while the data quality gets worse.</p></div></section>
+<section class="beat" data-title="HOLD THE COHORT" data-detail="EVIDENCE BEFORE RELEASE"><div class="beat-content"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Let the gate make the call</h3><p>The agent prioritizes checks. A deterministic gate decides whether to hold the cohort, so the audit does not rely on an AI model’s confidence.</p></div></section></article>
+<article class="bay" id="bottlenecks" data-station="Pit wall" data-team="Research Review" data-line="CLEMSON INTERNAL TOOLS" data-color="#f9cf79"><div class="beat" data-title="RESEARCH REVIEW" data-detail="CLEMSON INTERNAL TOOLS"><div class="beat-content"><div class="bay-no">Bay 04 / Pit wall</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-4"/></svg><h2>Make bottlenecks visible</h2><div class="tags">Clemson · Internal tools · Workflow design</div><p>A single turnaround number couldn’t show where research reviews were waiting. I built three widgets to separate review and revision time, show reviewer workload, and link staff to actionable records.</p><div class="links"><a class="button" href="https://www.linkedin.com/in/nathan-o-nunes/overlay/1798556550182/single-media-viewer/">Read case study ↗</a></div></div></div>
+<section class="beat" data-title="SPLIT THE WAIT" data-detail="REVIEW VS. REVISION"><div class="beat-content"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Find out where work is waiting</h3><p>A single turnaround time blends reviewer processing and revisions. Give each part its own measure so staff can distinguish the two.</p></div></section>
+<section class="beat" data-title="READ THE QUEUE" data-detail="WORKLOAD BY REVIEWER"><div class="beat-content"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">Show who has work in flight</h3><p>One widget shows pending and completed assignments alongside recent expedited and full-board review assignments.</p></div></section>
+<section class="beat" data-title="OPEN THE RECORD" data-detail="GO TO PENDING WORK"><div class="beat-content"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Make the next action obvious</h3><p>A separate widget lists pending reviews with links to the records, so staff can move from seeing the queue to working through it.</p></div></section></article>
+<article class="bay" id="bioedge" data-station="Signal bench" data-team="BioEdge" data-line="SYNTHETIC SIGNAL BENCH" data-color="#add0ff"><div class="beat" data-title="BIOEDGE" data-detail="SYNTHETIC SIGNAL BENCH"><div class="beat-content"><div class="bay-no">Bay 05 / Signal bench</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-5"/></svg><h2>BioEdge</h2><div class="tags">Arduino · Python · Signal processing</div><p>Explore estimating respiration from an optical pulse signal. Synthetic inputs make it possible to check whether the estimator follows the intended rhythm or mistakes stronger interference for breathing.</p><p class="proof"><strong>Prototype:</strong> simulated signals are not clinical measurements.</p><div class="links"><a class="button" href="https://github.com/nathannunes/BioEdge">Explore the prototype ↗</a></div></div></div>
+<section class="beat" data-title="BUILD THE INPUT" data-detail="KNOWN BREATHING RHYTHM"><div class="beat-content"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Start with a signal you understand</h3><p>Synthetic signals give you a known breathing rhythm and the ability to introduce interference deliberately.</p></div></section>
+<section class="beat" data-title="READ THE TRACE" data-detail="RHYTHM VS. INTERFERENCE"><div class="beat-content"><div class="mono shot-label">03 / Driver’s dash</div><h3 class="beat-heading">See what the estimator follows</h3><p>An amplitude-only estimate can lock onto stronger interference. The synthetic bench makes that failure visible without claiming a real sensor result.</p></div></section>
+<section class="beat" data-title="SEPARATE EVIDENCE" data-detail="PROTOTYPE ONLY"><div class="beat-content"><div class="mono shot-label">04 / Team principal</div><h3 class="beat-heading">Keep the claim as small as the test</h3><p>A controlled signal is useful for debugging an estimator. It does not establish how the system performs on measured or clinical data.</p></div></section></article>
 </div></div>
 </main>
 <footer class="finish"><div class="frame"><div class="kicker">End of pit lane</div><h2>Back to the grid.</h2><div class="links"><a class="button" href="/">Portfolio home ↗</a><a class="button" href="https://github.com/nathannunes">GitHub ↗</a></div></div></footer>
 <script>
 (() => {
-  document.documentElement.classList.add('js');
+  function buildPitWorld(canvas, teams) {
+  const ctx = canvas.getContext('2d', {alpha:false});
+  if (!ctx) return null;
+  const faces = [];
+  const keyframes = [];
+  const A = (x,y,z) => [x,y,z];
+  const sub = (a,b) => a.map((v,i)=>v-b[i]);
+  const dot = (a,b) => a.reduce((n,v,i)=>n+v*b[i],0);
+  const unit = p => {const l=Math.hypot(...p)||1;return p.map(v=>v/l);};
+  const cross = ([a,b,c],[d,e,f]) => [b*f-c*e,c*d-a*f,a*e-b*d];
+  const mix = (a,b,t) => a.map((v,i)=>v+(b[i]-v)*t);
+  function face(points, fill, ink) { faces.push({points,fill,ink}); }
+  function box(x,y,z,w,h,d,colors) {
+    const c=Array.isArray(colors)?colors:[colors,colors,colors];
+    const a=A(x-w/2,y,z-d/2),b=A(x+w/2,y,z-d/2),e=A(x-w/2,y,z+d/2),f=A(x+w/2,y,z+d/2);
+    const lift=p=>A(p[0],p[1]+h,p[2]);
+    const al=lift(a),bl=lift(b),el=lift(e),fl=lift(f);
+    face([a,b,bl,al],c[0]);face([b,f,fl,bl],c[1]);face([f,e,el,fl],c[0]);face([e,a,al,el],c[1]);face([al,bl,fl,el],c[2]);
+  }
+  function ground(x1,x2,z1,z2,y,color){face([A(x1,y,z1),A(x2,y,z1),A(x2,y,z2),A(x1,y,z2)],color);}
+  function screen(x,y,z,w,h,accent,tag,title,detail) {
+    box(x,y-.055,z+.06,w+.11,h+.11,.12,['#17191d','#282a2d','#48494d']);
+    face([A(x-w/2,y+h,z-.011),A(x+w/2,y+h,z-.011),A(x+w/2,y,z-.011),A(x-w/2,y,z-.011)],'#101719',{accent,tag,title,detail});
+  }
+  function cylinder(x,y,z,w,r,color) {
+    const ends=[x-w/2,x+w/2];
+    const rings=ends.map(edge=>Array.from({length:12},(_,i)=>A(edge,y+r*Math.sin(i*Math.PI/6),z+r*Math.cos(i*Math.PI/6))));
+    for(let i=0;i<12;i++)face([rings[0][i],rings[0][(i+1)%12],rings[1][(i+1)%12],rings[1][i]],i<6?'#171a1c':'#292d30');
+    rings.forEach(ring=>face(ring,color));
+  }
+  function driverCell(x,z,color) {
+    ground(x-1.42,x+1.42,z-2.05,z+2.2,.021,'#100f12');
+    for(const side of [-1,1]){
+      for(const [dz,r] of [[-1.36,.41],[1.21,.49]])cylinder(x+side*1.03,r,z+dz,.48,r,'#4f5557');
+      box(x+side*.61,.24,z+.13,.44,.34,2.65,[color,'#471c1a','#e87556']);
+    }
+    box(x,.29,z+.67,.73,.43,2.25,[color,'#622725',color]);
+    box(x,.37,z-.86,.34,.24,1.7,[color,'#622725',color]);
+    box(x,.17,z-1.83,2.32,.14,.35,[color,'#441916',color]);
+    box(x,.82,z+1.79,1.99,.15,.29,[color,'#441916',color]);
+    box(x,.38,z+.1,.57,.21,.76,['#111316','#1c1e20','#23272a']);
+    box(x,.52,z-.24,.75,.23,.18,['#1a1d20','#363b3b','#4b4c4b']);
+  }
+  function person(x,z,body,heads) {
+    const [leg,torso,head]=heads;
+    box(x-.15,.03,z,.21,leg,.29,['#232730','#292e36','#49494d']);
+    box(x+.15,.03,z,.21,leg,.29,['#232730','#292e36','#49494d']);
+    box(x,leg-.04,z,.59,torso,.34,[body,'#3b3737',body]);
+    box(x,leg+torso-.06,z,.32,head,.27,['#b48668','#845c51','#302932']);
+    box(x,leg+torso+.12,z+.025,.37,.1,.29,['#212932','#262c32','#454751']);
+  }
+  ground(-14,83,-16,16,0,'#282b31');
+  ground(-14,83,-14,-1.1,.005,'#353941');
+  ground(-14,83,1,10,.006,'#3a3437');
+  for(let x=-14;x<83;x+=3.3){
+    ground(x,x+1.5,-8.35,-8.19,.014,'#b4bdc5');
+    ground(x,x+1.5,-1.29,-1.11,.014,'#eab76c');
+  }
+  for(let x=-14;x<83;x+=.7)ground(x,x+.7,-11.42,-10.96,.015,Math.round(x/.7)%2?'#2b2831':'#5d4550');
+  box(34,.01,10.7,97,5.65,.55,['#242630','#30303b','#5e5264']);
+  box(34,5.15,5.8,97,.48,10,['#45343f','#3d3442','#565066']);
+  teams.forEach((team,n)=>{
+    const x=n*16, data=team.dataset, c=data.color;
+    box(x+7.8,.02,8, .42,5.1,5.1,['#2c2e37','#303540','#454856']);
+    for(const side of [-1,1]){
+      box(x+side*6.78,.015,.5,.56,5.13,.62,['#4d4655','#393644','#696074']);
+      box(x+side*6.67,1.1,.093,.12,2.7,.06,[c,'#633a41',c]);
+      box(x+side*5.8,.02,9.14,1.15,1.18,.69,['#363441','#242735','#4b4a57']);
+      for(let i=0;i<3;i++)box(x+side*5.8,.19+i*.29,8.77,.84,.05,.035,[c,'#53505a',c]);
+    }
+    box(x,4.48,.38,13.9,.63,.79,['#433949','#3a3240','#4b4552']);
+    box(x,4.46,-.035,13.9,.10,.05,[c,'#6d4e58',c]);
+    screen(x,4.62,-.06,6.4,.36,c,'GARAGE '+String(n+1).padStart(2,'0'),data.team,'');
+    for(let i=0;i<4;i++){
+      ground(x-5.68,x-5.42,.8+i*2,2.15+i*2,.017,c);
+      ground(x+5.42,x+5.68,.8+i*2,2.15+i*2,.017,c);
+    }
+    for(const z of [2.7,6.2,8.3])box(x,4.99,z,10.4,.07,.13,['#c3b6a5','#928b8c','#fff1cf']);
+    box(x-3.8,.018,.32,.68,1.31,.58,['#34333d','#262a31','#5a555e']);
+    screen(x-3.8,1.28,.12,1.96,.96,c,'GARAGE DISPLAY',data.team,data.line);
+    const beats=team.querySelectorAll('.beat');
+    person(x-2.44,4.08,'#55546b',[.69,.65,.32]);
+    box(x-2.44,.97,3.65,1,.1,.36,['#353139','#3e3946','#61596a']);
+    screen(x-2.44,1.13,3.61,1.13,.68,c,'ENGINEER TABLET',beats[1].dataset.title,beats[1].dataset.detail);
+    driverCell(x+1.26,4.38,c);
+    screen(x+1.26,.74,4.05,.69,.37,c,'DRIVER DASH',beats[2].dataset.title,beats[2].dataset.detail);
+    box(x+5.0,.81,1.24,1.99,.13,.81,['#333942','#282c35','#595461']);
+    box(x+5.55,.04,1.53,.76,.78,.58,['#292a31','#171a21','#3b3f49']);
+    person(x+5.52,1.6,'#494653',[.46,.56,.31]);
+    screen(x+4.72,1.03,1.34,1.26,.73,c,'PIT WALL',beats[3].dataset.title,beats[3].dataset.detail);
+    box(x+4.72,.04,1.46,.88,.77,.58,['#2d2b34','#21242c','#4b4551']);
+    keyframes.push(
+      {eye:A(x-5.2,2.55,-3.8),look:A(x-3.43,1.75,.35)},
+      {eye:A(x-3.44,2.04,1.72),look:A(x-2.41,1.49,3.67)},
+      {eye:A(x+.60,1.2,2.67),look:A(x+1.20,1.02,4.14)},
+      {eye:A(x+3.74,2,-.96),look:A(x+4.84,1.46,1.47)}
+    );
+  });
+  function between(i,t) {
+    const a=keyframes[i],b=keyframes[Math.min(i+1,keyframes.length-1)];
+    // Move out into the pit lane before entering the next team's garage.
+    const bend=i%4===3&&i<keyframes.length-1 ? Math.sin(Math.PI*t) : 0;
+    const sweep=Math.sin(Math.PI*t);
+    const eye=mix(a.eye,b.eye,t), look=mix(a.look,b.look,t);
+    eye[1]+=sweep*.32+bend*.56;eye[2]-=bend*4.5;
+    look[1]+=sweep*.17+bend*.5;
+    return {eye,look};
+  }
+  let size=[0,0],height=0,width=0,gradient;
+  function render(position, entrance) {
+    const ratio=Math.min(devicePixelRatio||1,1.65);
+    const w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
+    if(!w||!h)return;
+    if(size[0]!==w||size[1]!==h){
+      canvas.width=w;canvas.height=h;size=[w,h];width=w;height=h;
+      gradient=ctx.createLinearGradient(0,0,0,h);
+      gradient.addColorStop(0,'#151521');gradient.addColorStop(.44,'#735560');gradient.addColorStop(.66,'#c29078');gradient.addColorStop(1,'#34323a');
+    }
+    ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);
+    const i=Math.floor(position),t=position-i, {eye,look}=between(i,t);
+    const establishing=1-entrance;
+    eye[0]-=establishing*4.4;eye[1]+=establishing*1.7;eye[2]-=establishing*5;
+    look[0]+=establishing*3.8;look[1]+=establishing*.75;
+    const view=unit(sub(look,eye)), right=unit(cross([0,1,0],view)), up=cross(view,right);
+    const focal=Math.min(width*.85,height*.91);
+    const cx=width*(width/height>1.35?.64:.52),cy=height*.48;
+    function viewPoint(p){const q=sub(p,eye);return [dot(q,right),dot(q,up),dot(q,view)];}
+    function project([x,y,z]){return [cx+x*focal/z,cy-y*focal/z];}
+    function clip(vertices) {
+      const out=[];
+      for(let n=0;n<vertices.length;n++){
+        const p=vertices[n],q=vertices[(n+1)%vertices.length],a=p[2]>.14,b=q[2]>.14;
+        if(a)out.push(p);
+        if(a!==b)out.push(mix(p,q,(.14-p[2])/(q[2]-p[2])));
+      }
+      return out;
+    }
+    const drawing=[];
+    for(const f of faces){
+      const center=f.points[0];
+      if(Math.abs(center[0]-eye[0])>30 && f.points.every(p=>Math.abs(p[0]-eye[0])>28) &&
+        Math.min(...f.points.map(p=>p[0]))>eye[0]+28)continue;
+      const points=f.points.map(viewPoint);
+      const near=points.every(p=>p[2]>.14);
+      const clipped=near?points:clip(points);
+      if(clipped.length<3)continue;
+      const projected=clipped.map(project);
+      if(projected.every(p=>p[0]<0)||projected.every(p=>p[0]>width)||projected.every(p=>p[1]<0)||projected.every(p=>p[1]>height))continue;
+      const depth=clipped.reduce((sum,p)=>sum+p[2],0)/clipped.length;
+      // Horizontal floor spans are always behind the localized objects they support.
+      const floor=f.points.every(p=>p[1]<=.03);
+      drawing.push({f,p:projected,d:depth+(floor?1000-f.points[0][1]*100:0),ink:near&&f.ink});
+    }
+    drawing.sort((a,b)=>b.d-a.d);
+    for(const {f,p,ink} of drawing){
+      ctx.beginPath();ctx.moveTo(...p[0]);p.slice(1).forEach(q=>ctx.lineTo(...q));ctx.closePath();
+      ctx.fillStyle=f.fill;ctx.fill();
+      if(!ink||Math.hypot(...sub(p[1],p[0]))<22)continue;
+      // Apply the monitor's plane to its own typography, rather than pinning text to the viewport.
+      ctx.save();ctx.clip();
+      const x=sub(p[1],p[0]),y=sub(p[3],p[0]);
+      ctx.transform(x[0]/360,x[1]/360,y[0]/160,y[1]/160,p[0][0],p[0][1]);
+      const short=!ink.detail;
+      ctx.fillStyle=ink.accent;ctx.fillRect(0,0,8,160);
+      ctx.font='bold 14px monospace';ctx.fillText(ink.tag,25,short?49:34,310);
+      ctx.fillStyle='#fff2df';ctx.font='bold '+(short?48:38)+'px system-ui';ctx.fillText(ink.title,23,short?118:87,314);
+      if(ink.detail){ctx.fillStyle='#ddd0ca';ctx.font='bold 18px monospace';ctx.fillText(ink.detail,25,130,308);}
+      ctx.restore();
+    }
+  }
+  return {render};
+}
+  const root = document.documentElement;
+  root.classList.add('js');
   const stage = document.querySelector('.stage');
   const bays = Array.from(document.querySelectorAll('.bay'));
   const beats = Array.from(document.querySelectorAll('.beat'));
@@ -187,19 +411,44 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
   const station = document.querySelector('#station');
   const lap = document.querySelector('#lap');
   const cameraName = document.querySelector('#shot-name');
+  const canvas = document.querySelector('.pit-world');
+  const startPanel = document.querySelector('.start-panel');
+  let world = null;
+  let start = null;
+  let intro = false;
+  let initial = true;
+  function finishIntro() { intro = false; root.classList.remove('ignition'); }
+  function motion() {
+    if (reduced.matches) { root.classList.remove('ride'); finishIntro(); }
+    else {
+      try { world ||= buildPitWorld(canvas, bays); } catch (_) { world = null; }
+      root.classList.toggle('ride', !!world);
+      if (world && initial && scrollY < 50 && !location.hash) {
+        intro = true;
+        root.classList.add('ignition');
+        startPanel.hidden = false;
+      }
+    }
+    initial = false;
+    queue();
+  }
   let active = -1;
   let frame = 0;
-  function update() {
+  function update(now = performance.now()) {
     frame = 0;
     const mobile = matchMedia('(max-width: 760px)').matches;
-    const marker = mobile ? Math.min(innerHeight * .7, Math.max(innerHeight * .57, stage.getBoundingClientRect().bottom + 75)) : innerHeight * .53;
-    const centers = beats.map(beat => {
+    const ride = root.classList.contains('ride');
+    const marker = ride ? innerHeight * (mobile ? .78 : .58) :
+      mobile ? Math.min(innerHeight * .7, Math.max(innerHeight * .57, stage.getBoundingClientRect().bottom + 75)) : innerHeight * .53;
+    const positions = beats.map(beat => {
       const rect = beat.getBoundingClientRect();
-      return rect.top + (mobile ? Math.min(rect.height * .2, 62) : Math.min(rect.height * .42, 157));
+      return ride ? rect.top + Math.min(rect.height * (mobile ? .55 : .34), mobile ? 335 : 200) :
+        rect.top + (mobile ? Math.min(rect.height * .2, 62) : Math.min(rect.height * .42, 157));
     });
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 4;
     let index = 0;
-    while (index < beats.length - 1 && centers[index + 1] <= marker) index++;
-    const fraction = index === beats.length - 1 ? 0 : Math.max(0, Math.min(1, (marker - centers[index]) / (centers[index + 1] - centers[index])));
+    while (index < beats.length - 1 && (positions[index + 1] <= marker || end)) index++;
+    const fraction = index === beats.length - 1 ? 0 : Math.max(0, Math.min(1, (marker - positions[index]) / (positions[index + 1] - positions[index])));
     const teamIndex = Math.floor(index / 4);
     const shot = index % 4;
     if (index !== active) {
@@ -219,13 +468,30 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
     }
     stage.style.setProperty('--bob', (reduced.matches ? 0 : -10 * fraction).toFixed(2) + 'px');
     stage.style.setProperty('--progress', String((index + (index === beats.length - 1 ? 1 : fraction)) / beats.length));
+    if (ride && world) {
+      if (start === null) start = now;
+      const elapsed = now - start;
+      if (intro && (elapsed >= 530 || scrollY > 50 || location.hash)) finishIntro();
+      const approach = scrollY > 50 || location.hash ? 1 : Math.min(1,elapsed / 1200);
+      const entrance = 1 - (1 - approach) ** 3;
+      // Dwell on the monitor, then accelerate through the same shared geometry.
+      const drift = (1 - Math.cos(Math.PI * fraction)) / 2;
+      const position = index + drift;
+      try {
+        world.render(position, entrance);
+        stage.dataset.travel = position.toFixed(4);
+      } catch (_) {
+        root.classList.remove('ride');finishIntro();world = null;queue();
+      }
+      if (approach < 1 && world) queue();
+    }
   }
   function queue() { if (!frame) frame = requestAnimationFrame(update); }
   addEventListener('scroll', queue, {passive:true});
   addEventListener('resize', queue);
   addEventListener('pageshow', queue);
-  reduced.addEventListener('change', queue);
-  update();
+  reduced.addEventListener('change', motion);
+  motion();
 })();
 </script>
 </body></html>

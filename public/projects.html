@@ -61,7 +61,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 .ride .hero h1 span{color:#ff795d}
 .ride .lane{width:100%;max-width:none;grid-template-columns:minmax(0,1fr);gap:0;isolation:isolate}
 .ride .stage,.ride .bays{grid-area:1/1}
-.ride .stage{display:block;top:var(--nav);margin:0;border:0;height:calc(100svh - var(--nav));box-shadow:none;background:#282632;width:100%}
+.ride .stage{display:block;z-index:0;pointer-events:none;top:var(--nav);margin:0;border:0;height:calc(100svh - var(--nav));box-shadow:none;background:#282632;width:100%}
 .ride .scene{display:none}
 .ride .pit-world{display:block;width:100%;height:100%;position:absolute;inset:0}
 .ride .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#121118a8,transparent 50%),linear-gradient(0deg,#17141eb3,transparent 29%);pointer-events:none}
@@ -76,7 +76,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 .ride .beat-content{border:1px solid #7b666555;border-left:3px solid #ff785b;padding:clamp(.8rem,2.3vw,1.8rem);background:linear-gradient(140deg,#15151bef,#181820e8);box-shadow:0 18px 50px #0b091a54;pointer-events:auto}
 .ride .bay h2{font-size:clamp(2.4rem,5vw,5.2rem)}
 .ride .beat-heading{font-size:clamp(1.8rem,3vw,3rem);font-weight:900;line-height:.98;letter-spacing:-.055em;margin:.28em 0 .25em;text-wrap:balance}
-.ride .bay p{color:#eee3d4}
+.ride .bay p{color:#eee3d4}.ride .beat a{scroll-margin-top:calc(var(--nav) + 24px)}
 .ride .pitnav{background:#211e28}
 .ride .rig-start{display:inline-flex;gap:.5rem;align-items:center;margin-top:1.3rem;min-height:44px;padding:.65rem .9rem;text-decoration:none;background:#f4ead8;color:#181521}
 .rig-start:hover{background:#ff937e}

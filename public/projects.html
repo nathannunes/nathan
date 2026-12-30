@@ -47,8 +47,8 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 .js .stage{display:block;top:var(--nav);z-index:3;margin:0 -14px;border-inline:0;box-shadow:0 12px 28px #0008}
 .stage .scene{width:100%;height:clamp(132px,26svh,220px);max-height:none;aspect-ratio:auto}
 .stage .hud{min-height:35px}.stage .hud:last-of-type{display:none}.shot-meta{font-size:.62rem}
-.js .bay{scroll-margin-top:calc(var(--nav) + clamp(132px,26svh,220px) + 46px)}
-.beat{min-height:225px;padding:1.2rem 0}.beat:first-child{min-height:285px}
+.js .bay{scroll-margin-top:calc(var(--nav) + clamp(132px,26svh,220px) + 78px)}
+.beat{min-height:225px;padding:1.2rem 0}.beat:first-child{min-height:285px}.bay:last-child .beat:last-child{min-height:370px}
 .js .bay-art{display:none}
 }
 @media(max-height:460px) and (orientation:landscape){.stage .scene{max-height:49svh}}
@@ -192,7 +192,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
   function update() {
     frame = 0;
     const mobile = matchMedia('(max-width: 760px)').matches;
-    const marker = mobile ? Math.min(innerHeight * .7, Math.max(innerHeight * .51, stage.getBoundingClientRect().bottom + 54)) : innerHeight * .53;
+    const marker = mobile ? Math.min(innerHeight * .7, Math.max(innerHeight * .57, stage.getBoundingClientRect().bottom + 75)) : innerHeight * .53;
     const centers = beats.map(beat => {
       const rect = beat.getBoundingClientRect();
       return rect.top + (mobile ? Math.min(rect.height * .2, 62) : Math.min(rect.height * .42, 157));

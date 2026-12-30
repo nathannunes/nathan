@@ -103,6 +103,15 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 .ride .stage{min-height:330px}
 .ride .beat{min-height:360px;padding-top:100px}
 }
+
+.ride .stage::after{background:radial-gradient(ellipse at 63% 47%,transparent 25%,#100b1470 79%,#08070dca 100%),linear-gradient(90deg,#11101990,transparent 42%),linear-gradient(0deg,#15111aa6,transparent 21%);border-block:clamp(5px,1.1svh,12px) solid #100c13}
+.ride .stage .hud{padding-top:10px;font-size:.67rem;letter-spacing:.16em}
+.ride .stage .hud+.scene+.hud{padding-bottom:10px}
+.ride .stage .hud::after{content:"";width:36px;height:1px;background:#d8ba9f87;position:absolute;right:0;bottom:4px}
+.ride .beat-content{background:linear-gradient(138deg,#1b171de8,#140f17ec);border-color:#a77f714c;border-left-color:#f67b56}
+.ride .hero{background:radial-gradient(ellipse at 75% 65%,#654337,transparent 57%),linear-gradient(155deg,#282733 4%,#151319 80%)}
+.ride .hero h1{transform:translateX(-.055em)}
+@media(max-width:760px){.ride .stage::after{background:radial-gradient(ellipse at 53% 37%,transparent 24%,#100b146e 83%),linear-gradient(0deg,#16121dd1,transparent 40%)}}
 </style>
 </head>
 <body>
@@ -200,7 +209,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 <rect x="568" y="240" width="25" height="45" rx="8" fill="#242321" stroke="#a58a6a" stroke-width="3"/>
 <path d="M661 391h44l14 118h-88m62 0v25" fill="none" stroke="#746454" stroke-width="9"/>
 </g></g>
-</svg><div class="hud"><span class="shot-name" id="shot-name">Garage display</span><span class="shot-meta">Scroll to cut cameras</span></div><div class="meter"><i></i></div></figure>
+</svg><div class="hud"><span class="shot-name" id="shot-name">Garage display</span><span class="shot-meta">Live pit lane / scroll to move</span></div><div class="meter"><i></i></div></figure>
 <div class="bays">
 <article class="bay" id="double-charge" data-station="Race control" data-team="Double-Charge" data-line="KAFKA REPLAY" data-color="#ff7054"><div class="beat" data-title="DOUBLE-CHARGE" data-detail="KAFKA REPLAY"><div class="beat-content"><div class="bay-no">Bay 01 / Race control</div><svg class="bay-art" viewBox="0 0 400 175" aria-hidden="true"><use href="#motif-1"/></svg><h2>Double-Charge Lab</h2><div class="tags">Java · Kafka · PostgreSQL · Docker</div><p>Crash a payment worker after the database commit but before the Kafka acknowledgment. Then replay the same event and see why the placement of the duplicate guard matters.</p><p class="proof"><strong>2 charges vs. 1:</strong> same event, two implementations, one synthetic failure.</p><div class="links"><a class="button" href="/#lab">Run the replay ↗</a><a class="button" href="https://github.com/nathannunes/double-charge-lab">Source ↗</a></div></div></div>
 <section class="beat" data-title="FAULT INJECTION" data-detail="CRASH AFTER COMMIT"><div class="beat-content"><div class="mono shot-label">02 / Engineer’s tablet</div><h3 class="beat-heading">Create the exact failure window</h3><p>The database commit succeeds. The worker crashes before Kafka hears that the event is done. No second payment event is needed.</p></div></section>
@@ -225,13 +234,16 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
 </div></div>
 </main>
 <footer class="finish"><div class="frame"><div class="kicker">End of pit lane</div><h2>Back to the grid.</h2><div class="links"><a class="button" href="/">Portfolio home ↗</a><a class="button" href="https://github.com/nathannunes">GitHub ↗</a></div></div></footer>
+<script src="/assets/sf26.js" integrity="sha256-uhb3gA2mOqXRypaomrcv01eBL+8qL6z0ptkM+bwxxRI="></script>
 <script>
 (() => {
-  function buildPitWorld(canvas, teams) {
+  function buildPitWorld(canvas, teams, portraits) {
   const ctx = canvas.getContext('2d', {alpha:false});
   if (!ctx) return null;
   const faces = [];
+  const cars = [];
   const keyframes = [];
+  const sf26 = typeof window.nightshiftBuildSF26 === "function" ? window.nightshiftBuildSF26() : null;
   const A = (x,y,z) => [x,y,z];
   const sub = (a,b) => a.map((v,i)=>v-b[i]);
   const dot = (a,b) => a.reduce((n,v,i)=>n+v*b[i],0);
@@ -247,9 +259,44 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
     face([a,b,bl,al],c[0]);face([b,f,fl,bl],c[1]);face([f,e,el,fl],c[0]);face([e,a,al,el],c[1]);face([al,bl,fl,el],c[2]);
   }
   function ground(x1,x2,z1,z2,y,color){face([A(x1,y,z1),A(x2,y,z1),A(x2,y,z2),A(x1,y,z2)],color);}
-  function screen(x,y,z,w,h,accent,tag,title,detail) {
-    box(x,y-.055,z+.06,w+.11,h+.11,.12,['#17191d','#282a2d','#48494d']);
-    face([A(x-w/2,y+h,z-.011),A(x+w/2,y+h,z-.011),A(x+w/2,y,z-.011),A(x-w/2,y,z-.011)],'#101719',{accent,tag,title,detail});
+  function screen(x,y,z,w,h,accent,tag,title,detail,reverse=false) {
+    const d=reverse?-1:1;
+    box(x,y-.045,z+.05*d,w+.085,h+.09,.10,['#17191d','#282a2d','#48494d']);
+    face([A(x-w*d/2,y+h,z-.011*d),A(x+w*d/2,y+h,z-.011*d),A(x+w*d/2,y,z-.011*d),A(x-w*d/2,y,z-.011*d)],'#101719',{accent,tag,title,detail});
+  }
+  function personPlate(x,z,h,image,panel) {
+    const wide=h*image.naturalWidth/image.naturalHeight;
+    // Deliberately fixed in the set. The engineer is facing across the bay, not following the camera.
+    const left=x-wide/2, right=x+wide/2;
+    faces.push({points:[A(left,h,z+.04),A(right,h,z-.04),A(right,.022,z-.04),A(left,.022,z+.04)],image,panel});
+  }
+  function helmet(x,y,z,accent) {
+    const count=18, rows=12;
+    const p=(i,j)=>{
+      const a=2*Math.PI*i/count,b=Math.PI*j/rows;
+      return A(x+.162*Math.cos(a)*Math.sin(b),y+.185*Math.cos(b),z+.19*Math.sin(a)*Math.sin(b));
+    };
+    for(let j=0;j<rows;j++)for(let i=0;i<count;i++){
+      const visor=j>=3&&j<=6&&i>=10&&i<=16;
+      const stripe=i===5||i===6||i===13||i===14;
+      face([p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1)],
+        visor ? (j===3?'#91a9b6':'#192733') : stripe ? accent : (j<5?'#ede6dd':j<8?'#bfbcc1':'#787580'));
+    }
+  }
+  function racecar(x,z,tint) {
+    if(!sf26){driverCell(x,z,tint);return;}
+    ground(x-1.44,x+1.44,z-2.65,z+2.56,.021,'#221c24');
+    const color=tint.match(/[0-9a-f]{2}/ig).map(a=>parseInt(a,16));
+    const wheelbase=1.005;
+    // Remap the homepage car's forward axis to pit exit; preserve the real proportions.
+    cars.push({x,surfaces:sf26.map(({points,color:rgb,shine})=>{
+      const paint=rgb[0]>88&&rgb[0]>rgb[1]*2.2&&rgb[0]>rgb[2]*1.8;
+      const strength=Math.min(1,rgb[0]/236);
+      const light=(shine||0)*33;
+      const shaded=rgb.map((v,i)=>Math.min(255,Math.round((paint?color[i]*strength:v)+light)));
+      return {points:points.map(([forward,across,high])=>A(x+across*wheelbase,high*wheelbase+.006,z-forward*wheelbase)),
+        fill:'rgb('+shaded.join(',')+')',car:true};
+    })});
   }
   function cylinder(x,y,z,w,r,color) {
     const ends=[x-w/2,x+w/2];
@@ -308,40 +355,41 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
     box(x-3.8,.018,.32,.68,1.31,.58,['#34333d','#262a31','#5a555e']);
     screen(x-3.8,1.28,.12,1.96,.96,c,'GARAGE DISPLAY',data.team,data.line);
     const beats=team.querySelectorAll('.beat');
-    person(x-1.63,3.96,'#716874',[.78,.68,.34]);
-    box(x-1.91,1.36,3.83,.48,.21,.22,['#716874','#49424f','#827789']);
-    box(x-2.13,1.35,3.65,.20,.17,.19,['#bc9377','#916c61','#dab097']);
-    box(x-1.61,1.58,3.81,.13,.17,.03,['#262630','#25232d','#515664']);
-    box(x-1.61,1.59,3.784,.052,.035,.014,[c,c,c]);
-    box(x-2.44,.97,3.65,1,.1,.36,['#353139','#3e3946','#61596a']);
-    screen(x-2.44,1.13,3.61,1.13,.68,c,'ENGINEER TABLET',beats[1].dataset.title,beats[1].dataset.detail);
-    driverCell(x+1.26,4.38,c);
-    screen(x+1.26,.74,4.05,.69,.37,c,'DRIVER DASH',beats[2].dataset.title,beats[2].dataset.detail);
-    box(x+5.0,.81,1.24,1.99,.13,.81,['#333942','#282c35','#595461']);
-    box(x+5.81,.04,1.82,.78,.87,.30,['#292a31','#171a21','#555363']);
-    person(x+5.84,1.43,'#706576',[.44,.67,.34]);
-    box(x+5.67,1.27,1.33,.13,.19,.05,['#292735','#3f374e','#56546b']);
-    box(x+5.91,1.27,1.33,.13,.19,.05,['#292735','#3f374e','#56546b']);
-    box(x+5.64,1.195,1.282,.15,.035,.04,[c,'#4b3d4d',c]);
-    box(x+5.24,1.00,1.23,.75,.12,.25,['#716874','#453b47','#817588']);
-    screen(x+4.72,1.03,1.34,1.26,.73,c,'PIT WALL',beats[3].dataset.title,beats[3].dataset.detail);
-    box(x+4.72,.04,1.46,.88,.77,.58,['#2d2b34','#21242c','#4b4551']);
+    // The engineer faces toward the car (positive world X) and carries the tablet.
+    if(portraits.engineer) {
+      personPlate(x-2.88,3.68,1.91,portraits.engineer,{accent:c,tag:'ENGINEER TABLET',title:beats[1].dataset.title,detail:beats[1].dataset.detail});
+    } else {
+      person(x-2.94,3.83,'#716874',[.78,.68,.34]);
+      screen(x-2.54,1.00,3.55,.54,.34,c,'ENGINEER TABLET',beats[1].dataset.title,beats[1].dataset.detail);
+    }
+    racecar(x+1.26,4.72,c);
+    helmet(x+1.26,1.045,5.10,c);
+    screen(x+1.26,.784,4.56,.33,.187,c,'DRIVER DASH',beats[2].dataset.title,beats[2].dataset.detail,true);
+    box(x+5.02,.76,1.22,1.76,.075,.65,['#30313b','#272832','#5d5058']);
+    if(portraits.principal)personPlate(x+5.88,1.52,1.46,portraits.principal);
+    else person(x+5.84,1.56,'#706576',[.44,.67,.34]);
+    screen(x+4.78,.95,1.37,.94,.59,c,'PIT WALL',beats[3].dataset.title,beats[3].dataset.detail);
+    box(x+4.72,.04,1.46,.72,.71,.51,['#2d2b34','#21242c','#4b4551']);
     keyframes.push(
-      {eye:A(x-5.2,2.55,-3.8),look:A(x-3.43,1.75,.35)},
-      {eye:A(x-3.44,2.04,1.72),look:A(x-2.41,1.49,3.67)},
-      {eye:A(x+.60,1.2,2.67),look:A(x+1.20,1.02,4.14)},
-      {eye:A(x+3.74,2,-.96),look:A(x+4.84,1.46,1.47)}
+      {eye:A(x-5.1,2.44,-5.25),look:A(x-1.46,1.67,1.53),lens:.82},
+      {eye:A(x-2.94,1.42,2.89),look:A(x-2.64,1.245,3.66),lens:1.21},
+      {eye:A(x+1.91,1.47,5.88),look:A(x+1.31,.89,4.55),lens:1.21},
+      {eye:A(x+3.86,1.72,-1.12),look:A(x+5.16,1.14,1.45),lens:1.03}
     );
   });
   function between(i,t) {
     const a=keyframes[i],b=keyframes[Math.min(i+1,keyframes.length-1)];
-    // Move out into the pit lane before entering the next team's garage.
-    const bend=i%4===3&&i<keyframes.length-1 ? Math.sin(Math.PI*t) : 0;
     const sweep=Math.sin(Math.PI*t);
     const eye=mix(a.eye,b.eye,t), look=mix(a.look,b.look,t);
-    eye[1]+=sweep*.32+bend*.56;eye[2]-=bend*4.5;
-    look[1]+=sweep*.17+bend*.5;
-    return {eye,look};
+    let lens=a.lens+(b.lens-a.lens)*t;
+    // Starting at the garage opening, creep in on the engineer's hands.
+    if(i%4===0){ eye[0]-=sweep*.51;eye[1]+=sweep*.13;lens-=sweep*.075; }
+    // Pull physically OUT from the tablet, widen the lens, and only then swing behind the driver's shoulder.
+    if(i%4===1){ eye[2]-=sweep*4.2;eye[1]+=sweep*.79;eye[0]-=sweep*.42;look[2]-=sweep*.96;lens-=sweep*.37; }
+    if(i%4===2){ eye[2]-=sweep*2.1;eye[1]+=sweep*1.07;eye[0]+=sweep*1.19;lens-=sweep*.30; }
+    // Back out past the bay lights before coming alongside the next team.
+    if(i%4===3 && i<keyframes.length-1){ eye[1]+=sweep*.86;eye[2]-=sweep*4.9;look[1]+=sweep*.6;lens-=sweep*.2; }
+    return {eye,look,lens};
   }
   let size=[0,0],height=0,width=0,gradient;
   function render(position, entrance) {
@@ -354,12 +402,12 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
       gradient.addColorStop(0,'#151521');gradient.addColorStop(.44,'#735560');gradient.addColorStop(.66,'#c29078');gradient.addColorStop(1,'#34323a');
     }
     ctx.fillStyle=gradient;ctx.fillRect(0,0,width,height);
-    const i=Math.floor(position),t=position-i, {eye,look}=between(i,t);
+    const i=Math.floor(position),t=position-i, {eye,look,lens}=between(i,t);
     const establishing=1-entrance;
     eye[0]-=establishing*4.4;eye[1]+=establishing*1.7;eye[2]-=establishing*5;
     look[0]+=establishing*3.8;look[1]+=establishing*.75;
     const view=unit(sub(look,eye)), right=unit(cross([0,1,0],view)), up=cross(view,right);
-    const focal=Math.min(width*.85,height*.91);
+    const focal=Math.min(width*.90,height*.95)*lens;
     const cx=width*(width/height>1.35?.64:.52),cy=height*.48;
     function viewPoint(p){const q=sub(p,eye);return [dot(q,right),dot(q,up),dot(q,view)];}
     function project([x,y,z]){return [cx+x*focal/z,cy-y*focal/z];}
@@ -373,23 +421,50 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
       return out;
     }
     const drawing=[];
-    for(const f of faces){
+    const nearby=cars.filter(car=>Math.abs(car.x-eye[0])<24);
+    const visibleFaces=faces.concat(...nearby.map(car=>car.surfaces));
+    for(const f of visibleFaces){
       const center=f.points[0];
       if(Math.abs(center[0]-eye[0])>30 && f.points.every(p=>Math.abs(p[0]-eye[0])>28) &&
         Math.min(...f.points.map(p=>p[0]))>eye[0]+28)continue;
       const points=f.points.map(viewPoint);
       const near=points.every(p=>p[2]>.14);
+      if(f.image&&!near)continue;
       const clipped=near?points:clip(points);
       if(clipped.length<3)continue;
       const projected=clipped.map(project);
       if(projected.every(p=>p[0]<0)||projected.every(p=>p[0]>width)||projected.every(p=>p[1]<0)||projected.every(p=>p[1]>height))continue;
       const depth=clipped.reduce((sum,p)=>sum+p[2],0)/clipped.length;
       // Horizontal floor spans are always behind the localized objects they support.
-      const floor=f.points.every(p=>p[1]<=.03);
+      const floor=!f.car && f.points.every(p=>p[1]<=.03);
       drawing.push({f,p:projected,d:depth+(floor?1000-f.points[0][1]*100:0),ink:near&&f.ink});
     }
     drawing.sort((a,b)=>b.d-a.d);
     for(const {f,p,ink} of drawing){
+      if(f.image){
+        const x=sub(p[1],p[0]),y=sub(p[3],p[0]);
+        ctx.save();
+        ctx.transform(x[0],x[1],y[0],y[1],p[0][0],p[0][1]);
+        ctx.drawImage(f.image,0,0,1,1);
+        if(f.panel){
+          const detail=f.panel;
+          const panel=portraits.tablet;
+          if(panel){
+            ctx.save();
+            ctx.transform(panel.width,panel.slopeY,panel.slopeX,panel.height,panel.u,panel.v);
+            ctx.scale(1/360,1/160);
+            ctx.fillStyle='#141a22';ctx.fillRect(0,0,360,160);
+            ctx.fillStyle=detail.accent;ctx.fillRect(0,0,8,160);
+            ctx.fillStyle='#fff0d9';
+            ctx.font='bold 19px monospace';ctx.fillText(detail.tag,22,41,319);
+            ctx.font='bold 36px system-ui';ctx.fillText(detail.title,22,93,319);
+            ctx.font='bold 20px monospace';ctx.fillText(detail.detail,22,138,319);
+            ctx.restore();
+          }
+        }
+        ctx.restore();
+        continue;
+      }
       ctx.beginPath();ctx.moveTo(...p[0]);p.slice(1).forEach(q=>ctx.lineTo(...q));ctx.closePath();
       ctx.fillStyle=f.fill;ctx.fill();
       if(!ink||Math.hypot(...sub(p[1],p[0]))<22)continue;
@@ -405,7 +480,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
       ctx.restore();
     }
   }
-  return {render};
+  return {render, detailedCars:cars.length, crewCount:Number(!!portraits.engineer)+Number(!!portraits.principal)};
 }
   const root = document.documentElement;
   root.classList.add('js');
@@ -422,6 +497,18 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
   const canvas = document.querySelector('.pit-world');
   const startPanel = document.querySelector('.start-panel');
   let world = null;
+  const portraits = {tablet:{u:.637,v:.334,width:.126,height:.048,slopeX:-.062,slopeY:.001}};
+  const loadPortrait = (key, source) => {
+    const image = new Image();
+    image.onload = () => {
+      portraits[key] = image;
+      if (world && !reduced.matches) {
+        try { world=buildPitWorld(canvas,bays,portraits); } catch (_) {}
+        queue();
+      }
+    };
+    image.src=source;
+  };
   let start = null;
   let intro = false;
   let initial = true;
@@ -429,7 +516,7 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
   function motion() {
     if (reduced.matches) { root.classList.remove('ride'); finishIntro(); }
     else {
-      try { world ||= buildPitWorld(canvas, bays); } catch (_) { world = null; }
+      try { world ||= buildPitWorld(canvas, bays, portraits); } catch (_) { world = null; }
       root.classList.toggle('ride', !!world);
       if (world && initial && scrollY < 50 && !location.hash) {
         intro = true;
@@ -488,6 +575,8 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
       try {
         world.render(position, entrance);
         stage.dataset.travel = position.toFixed(4);
+        stage.dataset.crew = String(world.crewCount);
+        stage.dataset.detailedCars = String(world.detailedCars);
       } catch (_) {
         root.classList.remove('ride');finishIntro();world = null;queue();
       }
@@ -500,6 +589,14 @@ a{color:inherit}a:focus-visible{outline:2px solid #ff936b;outline-offset:5px}.fr
   addEventListener('pageshow', queue);
   reduced.addEventListener('change', motion);
   motion();
+  function loadCrew() {
+    if(reduced.matches || portraits.requested)return;
+    portraits.requested = true;
+    loadPortrait('engineer','/assets/pit-engineer.webp');
+    loadPortrait('principal','/assets/pit-principal.webp');
+  }
+  loadCrew();
+  reduced.addEventListener('change',loadCrew);
 })();
 </script>
 </body></html>

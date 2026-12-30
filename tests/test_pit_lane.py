@@ -42,8 +42,13 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Routes, directory=root / 'pub
                 expect(page.locator('.pit-world')).to_be_visible()
                 expect(page.locator('.start-panel')).not_to_be_visible()
                 assert page.evaluate("document.querySelector('.pit-world').width > 200")
+                expect(stage).to_have_attribute('data-crew', '2')
+                expect(stage).to_have_attribute('data-detailed-cars', '5')
+                assert origin + '/assets/pit-engineer.webp' in requests
+                assert origin + '/assets/pit-principal.webp' in requests
             else:
                 expect(page.locator('.pit-world')).not_to_be_visible()
+                assert not any('pit-engineer.webp' in url or 'pit-principal.webp' in url for url in requests)
             if width == 1440:
                 page.screenshot(path=previews / 'pit-lane-desktop.png')
             for index in range(20):
@@ -82,6 +87,11 @@ with ThreadingHTTPServer(('127.0.0.1', 0), partial(Routes, directory=root / 'pub
                 b, after = travel_at(220)
                 c, _ = travel_at(90)
                 assert 2 < a < b < 3 and a == c and before != after
+                # The tablet-to-cockpit leg backs out into the lane before the tight dash view.
+                # This condition also guards against replacing the whole move with a direct cut.
+                a, before = travel_at(110)
+                b, after = travel_at(270)
+                assert b > a and before != after
             page.get_by_role('link', name='02, Rule Replay Lab').click()
             expect(stage).to_have_attribute('data-bay', '2')
             expect(stage).to_have_attribute('data-shot', '0')
